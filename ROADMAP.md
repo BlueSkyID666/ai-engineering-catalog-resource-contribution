@@ -21,10 +21,10 @@ Status key: ✅ done · 🟡 partial · ⬜ not started. Detail and validation r
 - ⬜ Historical resource preservation: nothing legitimate remains in the repo; see AUDIT
 
 ## Phase 2: Engineering content ⬜
-- ⬜ `learning-paths/` (7 roadmaps)
+- 🟡 `learning-paths/`: 3 of 7 roadmaps (the rest need the `ai-applications/` guides)
 - ⬜ `ai-applications/` (LLM fundamentals → RAG, tool calling, evals, prompt-injection, privacy, cost, observability)
 - ⬜ `engineering/` fundamentals (security, testing, architecture, multi-tenant SaaS)
-- ⬜ `examples/`: small runnable, tested examples (each with tests, `.env.example`, limitations)
+- 🟡 `examples/`: 1 of ~10 (structured-output-guard, core verified in CI)
 - ⬜ Remaining prompts, workflows, templates
 
 ## Phase 3: Website ⬜

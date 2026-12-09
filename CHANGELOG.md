@@ -18,5 +18,9 @@ Foundation merged to `main` via PR #6. No release published yet.
 
 - Licensing: MIT for code/templates, CC BY 4.0 for content (`LICENSE`, `LICENSE-CONTENT`, `LICENSING.md`).
 
+- Learning paths (3) with a test that only allows verified external links.
+- First runnable example: `examples/structured-output-guard` (9 tests, run in CI).
+- Social preview image (`assets/social-preview.png`, 1280×640).
+
 ### Changed
 - Repository direction: from a (removed) book collection to an AI engineering toolkit. History preserved.

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="t d">
+  <title id="t">Shiporix: Open-Source AI Engineering Toolkit. From Vibe Coding to Production-Ready Software. Learn. Build. Ship.</title>
+  <desc id="d">Dark navy banner with the project name, tagline and a pipeline graphic that goes from a dashed, rough prototype node on the left to three solid, checked nodes on the right.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0A1628"/><stop offset="1" stop-color="#0E2A3F"/>
+    </linearGradient>
+    <linearGradient id="line" gradientUnits="userSpaceOnUse" x1="806" y1="170" x2="1148" y2="170">
+      <stop offset="0" stop-color="#5B6B7F"/><stop offset="1" stop-color="#2DD4BF"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#bg)"/>
+  <g transform="translate(0,150)"><g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif">
+    <text x="64" y="128" font-size="72" font-weight="700" fill="#FFFFFF" letter-spacing="-1.5">Shiporix</text>
+    <text x="64" y="176" font-size="28" font-weight="600" fill="#2DD4BF">Open-Source AI Engineering Toolkit</text>
+    <text x="64" y="224" font-size="24" fill="#C9D6E2">From Vibe Coding to Production-Ready Software.</text>
+    <text x="64" y="288" font-size="20" font-weight="600" fill="#2DD4BF" letter-spacing="3">LEARN.  BUILD.  SHIP.</text>
+  </g>
+  <!-- pipeline: rough prototype -> reviewed, tested, shipped -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M806 170 H1148" stroke="url(#line)" stroke-width="3"/>
+    <circle cx="806" cy="170" r="26" stroke="#8394A8" stroke-width="3" stroke-dasharray="6 6" fill="#0A1628"/>
+    <circle cx="920" cy="170" r="26" stroke="#2DD4BF" stroke-width="3" fill="#0A1628"/>
+    <circle cx="1034" cy="170" r="26" stroke="#2DD4BF" stroke-width="3" fill="#0A1628"/>
+    <circle cx="1148" cy="170" r="26" fill="#0A1628" stroke="none"/>
+    <circle cx="1148" cy="170" r="26" stroke="#2DD4BF" stroke-width="3" fill="#2DD4BF" fill-opacity=".18"/>
+    <path d="M908 170 l9 9 l16 -18" stroke="#2DD4BF" stroke-width="4"/>
+    <path d="M1022 170 l9 9 l16 -18" stroke="#2DD4BF" stroke-width="4"/>
+    <path d="M1136 170 l9 9 l16 -18" stroke="#2DD4BF" stroke-width="4"/>
+    <path d="M796 166 q5 -8 10 0 t10 0" stroke="#8394A8" stroke-width="2"/>
+  </g>
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif" font-size="16" fill="#C9D6E2" text-anchor="middle">
+    <text x="806" y="226">prototype</text>
+    <text x="920" y="226">tested</text>
+    <text x="1034" y="226">reviewed</text>
+    <text x="1148" y="226">shipped</text>
+  </g>
+</g></svg>

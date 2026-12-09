@@ -1,0 +1,15 @@
+{
+  "name": "structured-output-guard",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Validate LLM JSON output against a JSON Schema and automatically ask the model to repair invalid output.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node src/cli.mjs --provider fake",
+    "demo:ollama": "node src/cli.mjs --provider ollama"
+  },
+  "dependencies": { "ajv": "^8.17.1" }
+}

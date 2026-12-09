@@ -61,3 +61,31 @@ test('JSON templates and SVG banner are well-formed', () => {
   assert.match(svg, /<title[^>]*>.*Shiporix/s);
   assert.match(svg, /<desc/);
 });
+
+test('every example has the required README sections, .env.example, tests and an explicit status', () => {
+  const need = ['Purpose', 'Requirements', 'Install', 'Environment variables', 'Usage', 'Security considerations', 'Tests', 'Known limitations'];
+  const index = read('examples/README.md');
+  for (const d of readdirSync(join(ROOT, 'examples')).filter((d) => statSync(join(ROOT, 'examples', d)).isDirectory())) {
+    const readme = read(`examples/${d}/README.md`);
+    for (const h of need) assert.ok(heads(readme).includes(h), `examples/${d}/README.md missing "## ${h}"`);
+    assert.match(readme, /> \*\*Status:\*\*/, `examples/${d} needs a Status line`);
+    assert.ok(existsSync(join(ROOT, 'examples', d, '.env.example')), `examples/${d} needs .env.example`);
+    assert.ok(readdirSync(join(ROOT, 'examples', d, 'test')).some((f) => f.endsWith('.test.mjs')), `examples/${d} needs tests`);
+    assert.ok(index.includes(`(${d}/README.md)`), `examples/${d} not linked from examples/README.md`);
+  }
+});
+
+test('learning paths: required sections, indexed, and every external link is a verified entry in data/resources.json', () => {
+  const need = ['Prerequisites', 'Learning stages', 'Recommended resources', 'Practical exercises', 'Mini-projects', 'Self-assessment questions', 'Completion criteria'];
+  const data = JSON.parse(read('data/resources.json')).resources;
+  const norm = (u) => u.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[#?].*$/, '').replace(/\/+$/, '');
+  const known = new Set(data.flatMap((r) => [r.url, r.docs, r.repo, r.costUrl].filter(Boolean).map(norm)));
+  const index = read('learning-paths/README.md');
+  for (const f of mdIn('learning-paths')) {
+    const text = read(`learning-paths/${f}`);
+    for (const h of need) assert.ok(heads(text).includes(h), `learning-paths/${f} missing "## ${h}"`);
+    assert.ok(index.includes(`(${f})`), `${f} not linked from learning-paths/README.md`);
+    assert.doesNotMatch(text, /in \d+ days|expert in|guaranteed/i, `${f} makes an unrealistic promise`);
+    for (const m of text.matchAll(/\]\((https?:[^)\s]+)\)/g)) assert.ok(known.has(norm(m[1])), `${f}: ${m[1]} is not in data/resources.json (add and verify it first)`);
+  }
+});
