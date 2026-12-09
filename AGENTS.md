@@ -38,7 +38,7 @@ Philosophy: AI accelerates engineering; it does not remove the need for engineer
 | Tooling | Node ≥ 20, ESM, dev-dependencies `ajv` + `ajv-formats` only | Minimal, free, no build step |
 | Hand-written content | Markdown in `prompts/`, `workflows/`, `templates/`, `learning-paths/` | Easy to review and contribute |
 | Examples | Self-contained folders in `examples/`, each with its own `package.json`, tests, `.env.example`, README with a Status line; run in CI | Independently runnable; "verified" only if tests pass |
-| Website (Phase 3) | Static, framework-free HTML/CSS/JS reading the JSON | Simple, no hosting cost, no tracking |
+| Website (Phase 3) | `scripts/build-site.mjs` renders static HTML (only runtime-free dependency: `marked` at build time) from `data/` and the Markdown; `site/assets/` holds CSS/JS; pages work without JS; no external requests | Simple, free hosting, no tracking, one source of truth |
 | Licence | MIT for code/tooling/templates; CC BY 4.0 for written content and data (see LICENSING.md) | Templates are copied into other projects, so they must not require attribution; prose and prompts stay credited |
 
 ## Quality requirements
@@ -47,6 +47,7 @@ Philosophy: AI accelerates engineering; it does not remove the need for engineer
 - `npm run links` before claiming links are verified. 401/403/429/5xx/timeouts are *unverified*, never a reason to delete a resource; only repeated 404/410/DNS failures count as broken.
 - Cross-host redirects (`OFFSITE` in link-check output) must be reviewed by a human. Example: on 2026-12-09 `cursor.com/docs` redirected to another vendor's docs, so no Cursor docs link is listed.
 - Each prompt has the 7 required sections; each workflow 9; each learning path 7; each example the required README sections (tests enforce this). External links in learning paths must already exist in `data/resources.json`.
+- Website changes must keep `scripts/site*.test.mjs` green (metadata, links, no trackers, WCAG AA contrast of both themes, axe-core, JS behaviour). Never add external scripts, fonts or analytics. Publishing (GitHub Pages) needs owner approval.
 - Accessible by default: meaningful alt/`<title>` on graphics, sufficient contrast, no information conveyed by colour alone.
 
 ## Content conventions
@@ -76,4 +77,6 @@ npm run build        # regenerate tools/ and resources/ pages
 npm run check        # validate + generated-docs freshness + tests (run before every commit)
 npm run links        # network: check every URL in data/*.json
 npm run links:md     # network: check external links in all Markdown files
+npm run site         # build the website into dist/ (gitignored)
+npm run site:preview # serve dist/ at http://localhost:8080/
 ```

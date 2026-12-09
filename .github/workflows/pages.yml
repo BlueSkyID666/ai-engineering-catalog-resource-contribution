@@ -1,0 +1,42 @@
+# Deploys the static site (scripts/build-site.mjs -> dist/) to GitHub Pages.
+# Manual only (workflow_dispatch) until the owner enables Pages in Settings -> Pages -> Source: "GitHub Actions".
+# After that, add `push: { branches: [main] }` under `on:` to deploy on every merge to main.
+name: Deploy site
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: node scripts/build-site.mjs --url "${{ steps.pages.outputs.base_url }}/"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

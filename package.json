@@ -6,7 +6,9 @@
   "author": "MD. Arman Hossain",
   "description": "Tooling for the Shiporix repository: data validation, README generation, link checks.",
   "type": "module",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "validate": "node scripts/validate.mjs",
     "build": "node scripts/build-docs.mjs",
@@ -14,7 +16,15 @@
     "links": "node scripts/check-links.mjs --data",
     "links:md": "node scripts/check-links.mjs --md",
     "test": "node --test scripts/*.test.mjs",
-    "check": "npm run validate && npm run check:built && npm test"
+    "check": "npm run validate && npm run check:built && npm test",
+    "site": "node scripts/build-site.mjs",
+    "site:preview": "node scripts/serve-site.mjs"
   },
-  "devDependencies": { "ajv": "^8.17.1", "ajv-formats": "^3.0.1" }
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "axe-core": "^4.14.1",
+    "jsdom": "^27.0.1",
+    "marked": "^18.4.1"
+  }
 }
