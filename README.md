@@ -49,6 +49,10 @@ Counts are of what exists now, not of what is planned.
 
 This is why every entry carries a verification date, and why [`npm run links`](scripts/check-links.mjs) flags links that redirect to a different host.
 
+## Website
+
+A static, searchable website (filters, prompt copy buttons, favorites in your browser, light and dark themes, no tracking) is built from the same data and Markdown: `npm run site`, then `npm run site:preview`. **It is not publicly hosted yet**; GitHub Pages is waiting for the owner to enable it. The site's accessibility is checked with axe-core and colour-contrast tests in CI.
+
 ## How the content stays consistent
 
 Resource data lives in one file, [`data/resources.json`](data/resources.json), checked by a JSON Schema, duplicate detection and quality rules (for example: no price claims, open-source entries must cite a repository). The directory pages are generated from it, and CI fails if they drift.
@@ -57,6 +61,7 @@ Resource data lives in one file, [`data/resources.json`](data/resources.json), c
 npm install
 npm run check    # validate data, confirm generated pages are current, run tests
 npm run links    # network: verify every URL
+npm run site     # build the website into dist/
 ```
 
 ## Contributing

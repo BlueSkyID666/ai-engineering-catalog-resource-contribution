@@ -1,0 +1,125 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { mkdtempSync, readFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { JSDOM } from 'jsdom';
+import { buildSite } from './build-site.mjs';
+
+const out = mkdtempSync(join(tmpdir(), 'shiporix-js-'));
+buildSite({ out, siteUrl: 'https://example.org/site/' });
+const js = readFileSync(join(out, 'assets/site.js'), 'utf8');
+const index = readFileSync(join(out, 'assets/search-index.json'), 'utf8');
+
+function open(page, { searchIndex = index, favs } = {}) {
+  const url = `http://local/${page}`;
+  const dom = new JSDOM(readFileSync(join(out, page, 'index.html'), 'utf8'), { url, runScripts: 'outside-only', pretendToBeVisual: true, beforeParse(win) { if (favs) win.localStorage.setItem('shiporix:favs', JSON.stringify(favs)); } });
+  const w = dom.window;
+  w.document.documentElement.classList.add('js');
+  w.fetch = async () => ({ json: async () => JSON.parse(searchIndex) });
+  w.navigator.clipboard = { writeText: async (t) => { w.__copied = t; } };
+  w.eval(js);
+  return w;
+}
+const type = (w, el, value) => { el.value = value; el.dispatchEvent(new w.Event('input', { bubbles: true })); };
+const visible = (w) => [...w.document.querySelectorAll('article.card')].filter((c) => !c.hidden);
+const tick = () => new Promise((r) => setTimeout(r, 10));
+
+test('tools: text, category, level, open-source and free filters work and the count updates', () => {
+  const w = open('tools/'), d = w.document, total = d.querySelectorAll('article.card').length;
+  assert.equal(visible(w).length, total);
+  type(w, d.getElementById('f-q'), 'ollama');
+  assert.ok(visible(w).length >= 1 && visible(w).length < total);
+  assert.ok(visible(w).every((c) => c.dataset.text.includes('ollama')));
+  assert.match(d.getElementById('count').textContent, new RegExp(`Showing ${visible(w).length} of ${total}`));
+  type(w, d.getElementById('f-q'), '');
+  type(w, d.getElementById('f-cat'), 'mcp');
+  assert.ok(visible(w).length > 0 && visible(w).every((c) => c.dataset.cat === 'mcp'));
+  assert.ok([...d.querySelectorAll('.group')].filter((g) => !g.hidden).every((g) => g.dataset.group === 'mcp'), 'empty groups are hidden');
+  type(w, d.getElementById('f-cat'), '');
+  const oss = d.getElementById('f-oss'); oss.checked = true; oss.dispatchEvent(new w.Event('input'));
+  assert.ok(visible(w).every((c) => c.dataset.oss === 'true'));
+  assert.ok(visible(w).length < total, 'non-open-source tools are filtered out');
+  oss.checked = false;
+  type(w, d.getElementById('f-lvl'), 'beginner');
+  assert.ok(visible(w).every((c) => c.dataset.level.split(' ').includes('beginner')));
+});
+
+test('tools: no matches shows the empty message; reset restores everything', async () => {
+  const w = open('tools/'), d = w.document;
+  type(w, d.getElementById('f-q'), 'zzzz-no-such-tool');
+  assert.equal(visible(w).length, 0);
+  assert.equal(d.getElementById('empty').hidden, false);
+  d.getElementById('f-q').value = '';
+  d.getElementById('f-reset').dispatchEvent(new w.Event('click', { bubbles: true }));
+  await tick();
+  assert.equal(d.getElementById('empty').hidden, true);
+  assert.equal(visible(w).length, d.querySelectorAll('article.card').length);
+});
+
+test('favorites: toggle sets aria-pressed, persists in localStorage, and the favorites filter uses it', () => {
+  const w = open('tools/'), d = w.document;
+  const btn = d.querySelector('#r-ollama .fav');
+  assert.equal(btn.getAttribute('aria-pressed'), 'false');
+  btn.click();
+  assert.equal(btn.getAttribute('aria-pressed'), 'true');
+  assert.deepEqual(JSON.parse(w.localStorage.getItem('shiporix:favs')), ['ollama']);
+  const fav = d.getElementById('f-fav'); fav.checked = true; fav.dispatchEvent(new w.Event('input'));
+  assert.deepEqual(visible(w).map((c) => c.dataset.id), ['ollama']);
+  btn.click();
+  assert.deepEqual(JSON.parse(w.localStorage.getItem('shiporix:favs')), []);
+  // a later page load reads the stored favorites back
+  const w2 = open('tools/', { favs: ['aider'] });
+  assert.equal(w2.document.querySelector('#r-aider .fav').getAttribute('aria-pressed'), 'true');
+  assert.equal(w2.document.querySelector('#r-ollama .fav').getAttribute('aria-pressed'), 'false');
+});
+
+test('site search finds entries across sections and links to real pages', async () => {
+  const w = open('tools/'), d = w.document, q = d.getElementById('q');
+  await tick();
+  assert.equal(q.disabled, false, 'search is enabled once the index loads');
+  type(w, q, 'debugging');
+  const links = [...d.querySelectorAll('#results a')];
+  assert.ok(links.some((a) => a.getAttribute('href') === '../prompts/debugging/'), 'finds the debugging prompt');
+  type(w, q, 'zzzzzz');
+  assert.match(d.getElementById('results').textContent, /No results/);
+  type(w, q, '');
+  assert.equal(d.getElementById('results').hidden, true);
+});
+
+test('search output escapes HTML from index entries (no injection)', async () => {
+  const evil = JSON.stringify([{ t: '<img src=x onerror=alert(1)>', s: '<b>bold</b>', u: 'a/', k: '<i>k</i>' }]);
+  const w = open('tools/', { searchIndex: evil }), d = w.document;
+  await tick();
+  type(w, d.getElementById('q'), 'img');
+  assert.equal(d.querySelectorAll('#results img, #results b, #results i').length, 0, 'no elements were injected');
+  assert.match(d.getElementById('results').textContent, /<img src=x onerror=alert\(1\)>/, 'shown as literal text');
+});
+
+test('prompt pages get a Copy button that copies the prompt text', async () => {
+  const w = open('prompts/debugging/'), d = w.document;
+  const btn = d.querySelector('pre .copy');
+  assert.ok(btn);
+  btn.click(); await tick();
+  assert.match(w.__copied, /Symptom: \{\{SYMPTOM\}\}/);
+  assert.equal(btn.textContent, 'Copied');
+});
+
+test('theme toggle flips data-theme, aria-pressed and persists the choice', () => {
+  const w = open('tools/'), d = w.document, b = d.querySelector('.theme-btn');
+  d.documentElement.dataset.theme = 'light'; b.setAttribute('aria-pressed', 'false');
+  b.click();
+  assert.equal(d.documentElement.dataset.theme, 'dark');
+  assert.equal(b.getAttribute('aria-pressed'), 'true');
+  assert.equal(w.localStorage.getItem('shiporix:theme'), 'dark');
+  b.click();
+  assert.equal(d.documentElement.dataset.theme, 'light');
+});
+
+test('mobile menu toggles aria-expanded', () => {
+  const w = open('tools/'), d = w.document, b = d.querySelector('.menu-btn'), nav = d.getElementById('nav');
+  b.click();
+  assert.equal(b.getAttribute('aria-expanded'), 'true'); assert.equal(nav.dataset.open, 'true');
+  b.click();
+  assert.equal(b.getAttribute('aria-expanded'), 'false');
+});

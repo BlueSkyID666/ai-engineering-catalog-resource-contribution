@@ -27,9 +27,12 @@ Status key: ✅ done · 🟡 partial · ⬜ not started. Detail and validation r
 - 🟡 `examples/`: 1 of ~10 (structured-output-guard, core verified in CI)
 - ⬜ Remaining prompts, workflows, templates
 
-## Phase 3: Website ⬜
-- ⬜ Static searchable site on GitHub Pages reading `data/*.json` (filters, copy-prompt, favourites in localStorage, dark/light, SEO/OG, sitemap)
-- ⬜ Accessibility checks (axe / Lighthouse in CI)
+## Phase 3: Website 🟡
+- ✅ Static site built from `data/*.json` and the Markdown (`scripts/build-site.mjs`): landing, tools and resources directories with search and filters, prompts (copy), workflows, templates (copy and download), learning paths, examples index, favourites in localStorage, light/dark, mobile menu, SEO/Open Graph/sitemap/robots
+- ✅ Automated checks: metadata, internal links and anchors, privacy (no trackers), WCAG AA contrast of both themes, axe-core on every page, JS behaviour tests
+- ⬜ Publish on GitHub Pages (needs owner to enable; `pages.yml` is manual-only until then)
+- ⬜ Real-browser/Lighthouse audit and keyboard-navigation pass by a human
+- ⬜ Custom domain (optional, owner)
 
 ## Phase 4: Community and maintenance ⬜
 - ⬜ Scheduled link health report (opens an issue; never auto-removes entries)
