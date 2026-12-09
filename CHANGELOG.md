@@ -4,6 +4,8 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 
 ## [Unreleased]
 
+Foundation merged to `main` via PR #6. No release published yet.
+
 ### Added
 - Project memory: `AGENTS.md`, `ROADMAP.md`, `docs/STATUS.md`, `docs/AUDIT.md`.
 - Structured data layer: `data/resources.json` (45 entries verified 2026-12-09) with JSON Schema.
