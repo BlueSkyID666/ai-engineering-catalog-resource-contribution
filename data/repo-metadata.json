@@ -32,7 +32,8 @@
     "learning-roadmap",
     "ai-agents"
   ],
-  "appliedOnGitHub": false,
+  "appliedOnGitHub": true,
   "formerRepositoryName": "Book-For-Programmers",
-  "renamedOn": "2026-12-09"
+  "renamedOn": "2026-12-09",
+  "appliedOn": "2026-12-09"
 }

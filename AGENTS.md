@@ -38,7 +38,7 @@ Philosophy: AI accelerates engineering; it does not remove the need for engineer
 | Tooling | Node ≥ 20, ESM, dev-dependencies `ajv` + `ajv-formats` only | Minimal, free, no build step |
 | Hand-written content | Markdown in `prompts/`, `workflows/`, `templates/` | Easy to review and contribute |
 | Website (Phase 3) | Static, framework-free HTML/CSS/JS reading the JSON | Simple, no hosting cost, no tracking |
-| Licence | **Undecided** (see STATUS). Proposal: MIT for code, CC BY 4.0 for written content | Owner decision |
+| Licence | MIT for code/tooling/templates; CC BY 4.0 for written content and data (see LICENSING.md) | Templates are copied into other projects, so they must not require attribution; prose and prompts stay credited |
 
 ## Quality requirements
 

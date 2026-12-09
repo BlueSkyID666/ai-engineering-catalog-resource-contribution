@@ -71,4 +71,4 @@ Shiporix was created and is maintained by **MD. Arman Hossain** ([@rajucs](https
 
 ## Licence and attribution
 
-**Licence: to be confirmed by the owner.** Until a licence file is added, all rights are reserved by default, so please do not assume reuse rights. The planned choice is MIT for code and CC BY 4.0 for written content (see [docs/STATUS.md](docs/STATUS.md)). Third-party tools and sites listed here belong to their owners; their trademarks and licences apply. We link to official sources and do not copy their content.
+Code, tooling and templates: [MIT](LICENSE). Written content, prompts, workflows and data: [CC BY 4.0](LICENSE-CONTENT). Which is which, and how to credit Shiporix: [LICENSING.md](LICENSING.md). The name and banner are not licensed for implying endorsement. Third-party tools and sites listed here belong to their owners; their trademarks and licences apply. We link to official sources and do not copy their content.

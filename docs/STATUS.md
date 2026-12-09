@@ -3,6 +3,7 @@
 Last updated: 2026-12-09 · Default branch `main` is the only branch. Foundation merged via PR #6 (CI green on GitHub). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` (stars/forks/history preserved; old URL redirects). Auto-delete of merged branches is enabled.
 
 ## Completed
+- Licensing (LICENSE, LICENSE-CONTENT, LICENSING.md).
 - Phase 0 audit ([AUDIT.md](AUDIT.md)).
 - Data layer: `data/resources.json` (45 entries: 28 tools, 2 specs, 15 learning) + JSON Schema + validators + generator + tests.
 - Pages: `tools/`, `resources/` (generated), `prompts/` (10), `workflows/` (5), `templates/` (9).
@@ -37,7 +38,7 @@ Remaining prompts (API design, backend, frontend, UI/UX, accessibility, SEO, per
 
 ## Unresolved decisions (owner)
 1. **Repository name.** Owner chose brand **Shiporix**, repo `shiporix-ai-engineering-toolkit`. Availability verified (see [DISCOVERABILITY.md](DISCOVERABILITY.md)); trademark/domain checks are the owner's to do. **Renamed 2026-12-09.**
-2. **Licence.** Proposal: MIT (code) + CC BY 4.0 (written content). A licence file has *not* been added.
+2. ~~Licence~~ Decided: MIT (code, tooling, templates) + CC BY 4.0 (content, data). See [LICENSING.md](../LICENSING.md). Not legal advice; the owner may wish to have it reviewed.
 3. ~~Merge/push~~ Done via PR #6.
 4. **GitHub features:** Pages, Discussions, private vulnerability reporting (SECURITY.md assumes it).
 5. **Description and topics:** drafted in `data/repo-metadata.json`; limits for topics verified against GitHub docs; **not applied**.

@@ -43,7 +43,7 @@ A resource is accepted when it is:
 
 ## Attribution and licensing
 
-Write original content. If you adapt something, cite the source and its licence in the file. Do not paste text from other repositories or books. Licence terms for this project are being finalized; see [docs/STATUS.md](docs/STATUS.md).
+Write original content. If you adapt something, cite the source and its licence in the file. Do not paste text from other repositories or books. By contributing you agree your work is licensed under the licence that applies to the files you change: see [LICENSING.md](LICENSING.md).
 
 ## Pull request checklist
 
