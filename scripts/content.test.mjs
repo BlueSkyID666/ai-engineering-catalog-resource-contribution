@@ -89,3 +89,21 @@ test('learning paths: required sections, indexed, and every external link is a v
     for (const m of text.matchAll(/\]\((https?:[^)\s]+)\)/g)) assert.ok(known.has(norm(m[1])), `${f}: ${m[1]} is not in data/resources.json (add and verify it first)`);
   }
 });
+
+test('ai-applications guides: required sections, status label, indexed, and every external link is a verified entry in data/resources.json', () => {
+  const need = ['Why it matters', 'Core ideas', 'Practical checklist', 'Common failure modes', 'Try it', 'Sources'];
+  const data = JSON.parse(read('data/resources.json')).resources;
+  const norm = (u) => u.toLowerCase().replace(/^https?:\/\/(www\.)?/, '').replace(/[#?].*$/, '').replace(/\/+$/, '');
+  const known = new Set(data.flatMap((r) => [r.url, r.docs, r.repo, r.costUrl].filter(Boolean).map(norm)));
+  const index = read('ai-applications/README.md');
+  const files = mdIn('ai-applications');
+  assert.ok(files.length >= 5);
+  for (const f of files) {
+    const text = read(`ai-applications/${f}`);
+    for (const h of need) assert.ok(heads(text).includes(h), `ai-applications/${f} missing "## ${h}"`);
+    assert.match(text, /Status: \*\*(Untested|Verified)\*\*/, `${f} needs a Status label`);
+    assert.ok(index.includes(`(${f})`), `${f} not linked from ai-applications/README.md`);
+    assert.doesNotMatch(text, /guarantee[sd]? (to )?(prevent|stop|block)|completely (safe|secure)|fool-?proof (defen[cs]e|solution)/i, `${f} makes an absolute security claim`);
+    for (const m of text.matchAll(/\]\((https?:[^)\s]+)\)/g)) assert.ok(known.has(norm(m[1])), `${f}: ${m[1]} is not in data/resources.json (add and verify it first)`);
+  }
+});

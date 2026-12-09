@@ -3,21 +3,28 @@
 
 Official documentation and reputable, freely readable material for AI application engineering and software engineering fundamentals. The philosophy of this project: AI speeds up engineering, it does not replace engineering knowledge.
 
-**15 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
+**22 entries.** Source of truth: [data/resources.json](../data/resources.json). To add or correct an entry, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## Building AI applications
 
 | Name | What it is | Open source | Cost | Level | Links | Verified |
 |---|---|---|---|---|---|---|
 | **Claude developer documentation** | Official documentation for the Claude API, tool use, prompt engineering and agents. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://platform.claude.com/docs/en/home) | 2026-12-09 |
+| **Claude: Structured outputs** | Official Claude documentation for getting responses that follow a schema. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/build-with-claude/structured-outputs) | 2026-12-09 |
+| **Claude: Tool use** | Official Claude documentation on tool use (function calling): the model returns a structured call that your application, or the provider, runs. | Not verified | Free to read | intermediate, advanced | [site](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) | 2026-12-09 |
 | **DeepLearning.AI courses** | Courses and short courses on LLM applications, RAG and agents. | Not verified | See vendor | beginner, intermediate, advanced | [site](https://www.deeplearning.ai/courses) | 2026-12-09 |
 | **Gemini API documentation** | Official Gemini API documentation (resolves to Google AI Studio docs). | Not verified | Free to read | beginner, intermediate, advanced | [site](https://ai.google.dev/gemini-api/docs) | 2026-12-09 |
 | **Hugging Face Learn** | Free courses on LLMs, agents, diffusion and more from Hugging Face. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://huggingface.co/learn) | 2026-12-09 |
+| **Ollama: Structured outputs** | Official Ollama documentation on constraining a local model's reply to JSON or a JSON Schema via the chat API. | Not verified | Free to read | intermediate, advanced | [site](https://docs.ollama.com/capabilities/structured-outputs) | 2026-12-09 |
 | **OpenAI API documentation** | Official documentation for OpenAI models, the API and guides. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://developers.openai.com/api/docs) | 2026-12-09 |
+| **OpenAI: Function calling** | Official OpenAI guide to function calling (tools) so models can call code you define. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/function-calling) | 2026-12-09 |
+| **OpenAI: Structured model outputs** | Official OpenAI guide to getting model responses that conform to a JSON Schema. | Not verified | Free to read | intermediate, advanced | [site](https://developers.openai.com/api/docs/guides/structured-outputs) | 2026-12-09 |
 
 <details><summary>Notes and caveats</summary>
 
+- **Claude: Structured outputs:** Check the page for the models, platforms and schema features currently supported.
 - **DeepLearning.AI courses:** Free/paid status varies per course; check each course page.
+- **OpenAI: Structured model outputs:** Check the page for the models and schema features currently supported.
 
 </details>
 
@@ -26,6 +33,8 @@ Official documentation and reputable, freely readable material for AI applicatio
 | Name | What it is | Open source | Cost | Level | Links | Verified |
 |---|---|---|---|---|---|---|
 | **OWASP Cheat Sheet Series** | Concise, practical security guidance on authentication, sessions, injection, secrets and more. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://cheatsheetseries.owasp.org/) | 2026-12-09 |
+| **OWASP LLM Prompt Injection Prevention Cheat Sheet** | Practical defensive guidance on prompt injection: attack types, why input filtering is not a security boundary, and layered defenses. | Not verified | Free to read | intermediate, advanced | [site](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html) | 2026-12-09 |
+| **OWASP LLM01: Prompt Injection** | OWASP's description of prompt injection (direct and indirect), its impact and seven mitigation strategies for LLM applications. | Not verified | Free to read | intermediate, advanced | [site](https://genai.owasp.org/llmrisk/llm01-prompt-injection/) | 2026-12-09 |
 | **OWASP Top 10 for LLM Applications** | OWASP's catalogue of the most critical security risks for LLM-based applications, including prompt injection. | Not verified | Free to read | intermediate, advanced | [site](https://genai.owasp.org/llm-top-10/) | 2026-12-09 |
 | **OWASP Top Ten** | Awareness document for the most critical web application security risks. | Not verified | Free to read | beginner, intermediate, advanced | [site](https://owasp.org/www-project-top-ten/) | 2026-12-09 |
 

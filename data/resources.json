@@ -1016,6 +1016,154 @@
         "web",
         "performance"
       ]
+    },
+    {
+      "id": "owasp-llm01-prompt-injection",
+      "name": "OWASP LLM01: Prompt Injection",
+      "type": "learning",
+      "category": "security",
+      "summary": "OWASP's description of prompt injection (direct and indirect), its impact and seven mitigation strategies for LLM applications.",
+      "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "llm",
+        "security",
+        "prompt-injection"
+      ]
+    },
+    {
+      "id": "owasp-prompt-injection-cheatsheet",
+      "name": "OWASP LLM Prompt Injection Prevention Cheat Sheet",
+      "type": "learning",
+      "category": "security",
+      "summary": "Practical defensive guidance on prompt injection: attack types, why input filtering is not a security boundary, and layered defenses.",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "llm",
+        "security",
+        "prompt-injection"
+      ]
+    },
+    {
+      "id": "claude-structured-outputs",
+      "name": "Claude: Structured outputs",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official Claude documentation for getting responses that follow a schema.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "api",
+        "anthropic",
+        "structured-output"
+      ],
+      "notes": "Check the page for the models, platforms and schema features currently supported."
+    },
+    {
+      "id": "claude-tool-use",
+      "name": "Claude: Tool use",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official Claude documentation on tool use (function calling): the model returns a structured call that your application, or the provider, runs.",
+      "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "api",
+        "anthropic",
+        "tools"
+      ]
+    },
+    {
+      "id": "openai-structured-outputs",
+      "name": "OpenAI: Structured model outputs",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official OpenAI guide to getting model responses that conform to a JSON Schema.",
+      "url": "https://developers.openai.com/api/docs/guides/structured-outputs",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "api",
+        "openai",
+        "structured-output"
+      ],
+      "notes": "Check the page for the models and schema features currently supported."
+    },
+    {
+      "id": "openai-function-calling",
+      "name": "OpenAI: Function calling",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official OpenAI guide to function calling (tools) so models can call code you define.",
+      "url": "https://developers.openai.com/api/docs/guides/function-calling",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "api",
+        "openai",
+        "tools"
+      ]
+    },
+    {
+      "id": "ollama-structured-outputs",
+      "name": "Ollama: Structured outputs",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official Ollama documentation on constraining a local model's reply to JSON or a JSON Schema via the chat API.",
+      "url": "https://docs.ollama.com/capabilities/structured-outputs",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "local",
+        "structured-output"
+      ]
     }
   ]
 }
