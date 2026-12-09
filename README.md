@@ -1,3 +1,72 @@
-# Book-For-Programmers
-I deleted all books due to copyright issues. Although i collected all books from internet but someone still interupting me that its violates copyright so i deleted all my commits. So now i am trying to make a better thing which will be more helpful for beginer developer who cant buy book but still interested to read books. I will come back soon with new thoughts.
-Thank you and stay with me.
+<div align="center">
+
+<img src="assets/banner.svg" alt="Awesome AI Engineering. From Vibe Coding to Production-Ready Software. Learn. Build. Ship." width="100%">
+
+[![Stars](https://img.shields.io/github/stars/rajucs/Book-For-Programmers?style=flat&color=2DD4BF&labelColor=0A1628)](https://github.com/rajucs/Book-For-Programmers)
+[![Forks](https://img.shields.io/github/forks/rajucs/Book-For-Programmers?style=flat&color=2DD4BF&labelColor=0A1628)](https://github.com/rajucs/Book-For-Programmers/forks)
+[![Last commit](https://img.shields.io/github/last-commit/rajucs/Book-For-Programmers?style=flat&color=2DD4BF&labelColor=0A1628)](https://github.com/rajucs/Book-For-Programmers/commits)
+[![CI](https://github.com/rajucs/Book-For-Programmers/actions/workflows/ci.yml/badge.svg)](https://github.com/rajucs/Book-For-Programmers/actions/workflows/ci.yml)
+
+</div>
+
+**A practical toolkit for building software with AI coding agents and getting it to production safely.** Not another list of links: verified tool data, reusable prompts, step-by-step workflows with human approval points, and copy-ready project templates.
+
+> **Status: pre-release.** Phase 1 (foundation) is in progress. What exists today is listed honestly below; what is planned is in the [roadmap](ROADMAP.md). Prompts and workflows are labelled **Untested** until proven otherwise.
+
+## Why this exists
+
+AI can produce a working prototype in an afternoon. Turning it into software you can trust takes engineering: requirements, tests, review, security, deployment and rollback. This project helps you do that part: **AI accelerates engineering, it does not replace engineering knowledge.**
+
+## Quick start
+
+1. **Pick a tool** in the [AI tools directory](tools/README.md). Read the caveats: tools change status quickly.
+2. **Give your agent instructions.** Copy [`templates/AGENTS.md`](templates/AGENTS.md) (and [`CLAUDE.md`](templates/CLAUDE.md) if you use Claude Code) into your project.
+3. **Follow a workflow**, for example [Idea to MVP](workflows/idea-to-mvp.md) or [Feature implementation](workflows/feature-implementation.md).
+4. **Use a prompt** from the [prompt library](prompts/README.md) for the task at hand, and validate the output yourself.
+5. **Check before you ship** with the [production readiness checklist](templates/production-readiness-checklist.md).
+
+## What is inside
+
+| Section | What you get | Count |
+|---|---|---|
+| [AI tools directory](tools/README.md) | Coding agents, IDEs, local models, MCP, agent frameworks, browser automation, testing and security tools, each with licence, cost *link*, status and a `last verified` date | 30 entries |
+| [Learning resources](resources/README.md) | Official docs and free, reputable material for AI apps and engineering fundamentals | 15 entries |
+| [Prompt library](prompts/README.md) | Original prompts with objective, inputs, constraints, deliverables, validation and safety | 10 prompts |
+| [Workflows](workflows/README.md) | Step-by-step processes with approval checkpoints, failure modes and rollback | 5 workflows |
+| [Templates](templates/README.md) | AGENTS.md, CLAUDE.md, MCP config, env example, PRD, ADR, PR and review checklists | 9 templates |
+
+Counts are of what exists now, not of what is planned.
+
+### Things we verified (and found surprising) on 2026-12-09
+- **Gemini CLI** now targets Gemini Code Assist Standard/Enterprise; free and Google AI Pro/Ultra use moved to Antigravity CLI (per its README).
+- **Roo Code's** GitHub repository is archived.
+- **Cursor's** `/docs` and `/pricing` URLs redirected to another vendor's pages, so we link only its homepage until that is clarified.
+- **OpenCode** and **goose** repositories moved to new GitHub owners.
+
+This is why every entry carries a verification date, and why [`npm run links`](scripts/check-links.mjs) flags links that redirect to a different host.
+
+## How the content stays consistent
+
+Resource data lives in one file, [`data/resources.json`](data/resources.json), checked by a JSON Schema, duplicate detection and quality rules (for example: no price claims, open-source entries must cite a repository). The directory pages are generated from it, and CI fails if they drift.
+
+```bash
+npm install
+npm run check    # validate data, confirm generated pages are current, run tests
+npm run links    # network: verify every URL
+```
+
+## Contributing
+
+Easy first contributions: report a dead link, fix a licence or status, or suggest a resource via an [issue form](../../issues/new/choose). Read [CONTRIBUTING.md](CONTRIBUTING.md) (inclusion criteria, no pirated material, no price claims) and the [Code of Conduct](CODE_OF_CONDUCT.md). Security reports: [SECURITY.md](SECURITY.md).
+
+## Roadmap
+
+Next: learning paths, AI application engineering guides (RAG, tool calling, evals, prompt-injection defence), small tested runnable examples, a searchable GitHub Pages site fed by the same JSON, and scheduled link-health reports. Details: [ROADMAP.md](ROADMAP.md) · Project memory for contributors and agents: [AGENTS.md](AGENTS.md) · Current state: [docs/STATUS.md](docs/STATUS.md) · [CHANGELOG](CHANGELOG.md).
+
+## Project history
+
+This repository began in 2023 as *Book-For-Programmers*, a collection of programming books. Those files were removed because of copyright concerns, and the project is being rebuilt as a legitimate engineering toolkit that links only to official and freely, legally available material. The original commit history, stars and forks are preserved. Thank you to the contributors of the early pull requests.
+
+## Licence and attribution
+
+**Licence: to be confirmed by the owner.** Until a licence file is added, all rights are reserved by default, so please do not assume reuse rights. The planned choice is MIT for code and CC BY 4.0 for written content (see [docs/STATUS.md](docs/STATUS.md)). Third-party tools and sites listed here belong to their owners; their trademarks and licences apply. We link to official sources and do not copy their content.
