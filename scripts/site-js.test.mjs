@@ -74,26 +74,58 @@ test('favorites: toggle sets aria-pressed, persists in localStorage, and the fav
   assert.equal(w2.document.querySelector('#r-ollama .fav').getAttribute('aria-pressed'), 'false');
 });
 
-test('site search finds entries across sections and links to real pages', async () => {
-  const w = open('tools/'), d = w.document, q = d.getElementById('q');
+const openPalette = (w) => { w.document.querySelector('.tools .search-btn').click(); return w.document.getElementById('q'); };
+const key = (w, target, k, extra = {}) => target.dispatchEvent(new w.KeyboardEvent('keydown', { key: k, bubbles: true, cancelable: true, ...extra }));
+
+test('search palette: opens from button, groups and highlights results, links to real pages', async () => {
+  const w = open('tools/'), d = w.document, pal = d.getElementById('palette');
   await tick();
+  assert.equal(pal.hidden, true, 'closed by default');
+  const q = openPalette(w);
+  assert.equal(pal.hidden, false);
   assert.equal(q.disabled, false, 'search is enabled once the index loads');
+  assert.ok(d.querySelectorAll('#results a[role="option"]').length >= 5, 'quick links shown before typing');
   type(w, q, 'debugging');
-  const links = [...d.querySelectorAll('#results a')];
+  const links = [...d.querySelectorAll('#results a[role="option"]')];
   assert.ok(links.some((a) => a.getAttribute('href') === '../prompts/debugging/'), 'finds the debugging prompt');
+  assert.ok(d.querySelectorAll('#results [role="group"]').length >= 1, 'results are grouped');
+  assert.ok(d.querySelector('#results mark'), 'matches are highlighted');
   type(w, q, 'zzzzzz');
   assert.match(d.getElementById('results').textContent, /No results/);
-  type(w, q, '');
-  assert.equal(d.getElementById('results').hidden, true);
+});
+
+test('search palette: keyboard (arrows, Enter, Esc, Ctrl+K, "/") and focus return', async () => {
+  const w = open('tools/'), d = w.document, pal = d.getElementById('palette'), btn = d.querySelector('.tools .search-btn');
+  await tick();
+  key(w, d, '/'); assert.equal(pal.hidden, false, '"/" opens');
+  key(w, pal, 'Escape'); assert.equal(pal.hidden, true, 'Esc closes');
+  key(w, d, 'k', { ctrlKey: true }); assert.equal(pal.hidden, false, 'Ctrl+K opens');
+  const q = d.getElementById('q'); type(w, q, 'prompt');
+  const opts = [...d.querySelectorAll('#results a[role="option"]')];
+  assert.ok(opts.length > 1);
+  assert.equal(opts[0].getAttribute('aria-selected'), 'true');
+  assert.equal(q.getAttribute('aria-activedescendant'), opts[0].id);
+  key(w, pal, 'ArrowDown');
+  assert.equal(opts[1].getAttribute('aria-selected'), 'true');
+  assert.equal(q.getAttribute('aria-activedescendant'), opts[1].id);
+  key(w, pal, 'ArrowUp'); key(w, pal, 'ArrowUp');
+  assert.equal([...d.querySelectorAll('#results a[role="option"]')].at(-1).getAttribute('aria-selected'), 'true', 'wraps to the last result');
+  d.getElementById('palette').querySelector('[data-close]').click();
+  assert.equal(pal.hidden, true); assert.equal(q.value, '', 'query cleared on close');
+  assert.equal(d.activeElement, btn, 'focus returns to the trigger');
+  const field = d.querySelector('#f-q'); field.focus(); key(w, field, '/'); // typing "/" in a field must not open the palette
+  assert.equal(pal.hidden, true);
 });
 
 test('search output escapes HTML from index entries (no injection)', async () => {
   const evil = JSON.stringify([{ t: '<img src=x onerror=alert(1)>', s: '<b>bold</b>', u: 'a/', k: '<i>k</i>' }]);
   const w = open('tools/', { searchIndex: evil }), d = w.document;
   await tick();
-  type(w, d.getElementById('q'), 'img');
+  type(w, openPalette(w), 'img');
   assert.equal(d.querySelectorAll('#results img, #results b, #results i').length, 0, 'no elements were injected');
   assert.match(d.getElementById('results').textContent, /<img src=x onerror=alert\(1\)>/, 'shown as literal text');
+  type(w, d.getElementById('q'), '<b>(');
+  assert.doesNotThrow(() => d.getElementById('results').innerHTML, 'regex metacharacters in the query do not break search');
 });
 
 test('prompt pages get a Copy button that copies the prompt text', async () => {

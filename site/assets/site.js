@@ -30,25 +30,66 @@
     pre.append(b);
   });
 
-  // site search
-  const q = $('#q'), box = $('#results');
-  let index = null;
-  fetch(root + 'assets/search-index.json').then((r) => r.json()).then((d) => { index = d; q.disabled = false; }).catch(() => { $('.search').hidden = true; });
-  const render = (list, term) => {
-    box.hidden = !term;
-    if (!term) return;
-    box.innerHTML = list.length ? '<ul>' + list.map((e) => `<li><a href="${root}${e.u}"><strong>${esc(e.t)}</strong> <small>${esc(e.k)}</small><small>${esc(e.s.slice(0, 90))}</small></a></li>`).join('') + '</ul>' : '<p>No results.</p>';
+  // site search: command palette (Ctrl/Cmd+K or "/")
+  const pal = $('#palette'), q = $('#q'), box = $('#results'), status = $('#pal-status');
+  const triggers = $$('.search-btn');
+  const quickHtml = box ? box.innerHTML : '';
+  let index = null, items = [], active = -1, opener = null;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const hl = (text, words) => {
+    if (!words.length) return esc(text);
+    const re = new RegExp('(' + words.map((w) => w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'ig');
+    return String(text).split(re).map((p, i) => (i % 2 ? `<mark>${esc(p)}</mark>` : esc(p))).join('');
   };
-  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  q.addEventListener('input', () => {
+  const KIND_ORDER = ['Tool', 'Prompts', 'Workflows', 'AI apps', 'Template', 'Learning paths', 'Resource'];
+  const setActive = (i) => {
+    items.forEach((el, n) => el.setAttribute('aria-selected', String(n === i)));
+    active = i;
+    if (items[i]) { q.setAttribute('aria-activedescendant', items[i].id); items[i].scrollIntoView?.({ block: 'nearest' }); } else q.removeAttribute('aria-activedescendant');
+  };
+  const collect = () => { items = $$('a[role="option"]', box); setActive(items.length ? 0 : -1); };
+  const showQuick = () => { box.innerHTML = quickHtml; collect(); status.textContent = ''; };
+  const run = () => {
     const term = q.value.trim().toLowerCase();
-    if (!index || !term) return render([], '');
+    if (!term) return showQuick();
+    if (!index) return;
     const words = term.split(/\s+/);
-    render(index.filter((e) => words.every((w) => (e.t + ' ' + e.s + ' ' + e.k).toLowerCase().includes(w))).slice(0, 8), term);
-  });
-  q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { q.value = ''; render([], ''); } if (e.key === 'ArrowDown') { const a = $('a', box); if (a) { e.preventDefault(); a.focus(); } } if (e.key === 'Enter') { const a = $('a', box); if (a) location.href = a.href; } });
-  box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { q.focus(); render([], ''); } const links = $$('a', box), i = links.indexOf(document.activeElement); if (e.key === 'ArrowDown' && links[i + 1]) { e.preventDefault(); links[i + 1].focus(); } if (e.key === 'ArrowUp') { e.preventDefault(); (links[i - 1] || q).focus(); } });
-  document.addEventListener('click', (e) => { if (!e.target.closest('.search')) box.hidden = true; });
+    const scored = index.map((e) => {
+      const t = e.t.toLowerCase(), hay = (e.t + ' ' + e.s + ' ' + e.k).toLowerCase();
+      if (!words.every((w) => hay.includes(w))) return null;
+      return { e, score: (t === term ? 6 : 0) + (t.startsWith(term) ? 4 : 0) + words.filter((w) => t.includes(w)).length * 2 + (e.k.toLowerCase().includes(term) ? 1 : 0) };
+    }).filter(Boolean).sort((x, y) => y.score - x.score);
+    if (!scored.length) { box.innerHTML = `<p class="pal-empty">No results for <strong>${esc(q.value.trim())}</strong>. Try a tool name, a task such as "debugging", or a topic such as "MCP".</p>`; items = []; setActive(-1); status.textContent = 'No results'; return; }
+    const groups = new Map();
+    for (const { e } of scored) { if (!groups.has(e.k)) groups.set(e.k, []); if (groups.get(e.k).length < 5) groups.get(e.k).push(e); }
+    const kinds = [...groups.keys()].sort((a, b) => (KIND_ORDER.indexOf(a) + 99) % 99 - (KIND_ORDER.indexOf(b) + 99) % 99);
+    let n = 0;
+    box.innerHTML = kinds.map((k) => `<div role="group" aria-label="${esc(k)}"><p class="pal-grp" aria-hidden="true">${esc(k)}</p>${groups.get(k).map((e) => `<a role="option" id="o${n++}" href="${root}${esc(e.u)}"><span class="o-main"><strong>${hl(e.t, words)}</strong><span class="o-sum">${hl(e.s.slice(0, 110), words)}</span></span><span class="o-kind">${esc(e.k)}</span></a>`).join('')}</div>`).join('');
+    collect();
+    status.textContent = `${n} result${n === 1 ? '' : 's'}`;
+  };
+  const open = (from) => { if (!pal) return; opener = from || (document.activeElement && document.activeElement !== document.body ? document.activeElement : triggers[0]); pal.hidden = false; document.body.classList.add('pal-open'); q.focus(); q.select(); run(); };
+  const close = () => { if (pal.hidden) return; pal.hidden = true; document.body.classList.remove('pal-open'); q.value = ''; showQuick(); if (opener && opener.focus) opener.focus(); };
+  if (pal && q) {
+    fetch(root + 'assets/search-index.json').then((r) => r.json()).then((d) => { index = d; q.disabled = false; if (!pal.hidden) { q.focus(); run(); } }).catch(() => { triggers.forEach((t) => { t.hidden = true; }); });
+    triggers.forEach((t) => t.addEventListener('click', () => open(t)));
+    pal.addEventListener('click', (e) => { if (e.target.closest('[data-close]')) close(); });
+    q.addEventListener('input', run);
+    pal.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { e.preventDefault(); close(); }
+      else if (e.key === 'ArrowDown') { e.preventDefault(); if (items.length) setActive((active + 1) % items.length); }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); if (items.length) setActive((active - 1 + items.length) % items.length); }
+      else if (e.key === 'Enter' && items[active] && e.target === q) { e.preventDefault(); location.href = items[active].href; }
+      else if (e.key === 'Tab') { e.preventDefault(); q.focus(); } // keep focus inside the dialog; options are reached with the arrow keys
+    });
+    document.addEventListener('keydown', (e) => {
+      const typing = /^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName || '')) || e.target.isContentEditable;
+      if ((e.key === 'k' || e.key === 'K') && (e.metaKey || e.ctrlKey)) { e.preventDefault(); pal.hidden ? open() : close(); }
+      else if (e.key === '/' && !typing && pal.hidden && !e.metaKey && !e.ctrlKey && !e.altKey) { e.preventDefault(); open(); }
+    });
+    if (!/Mac|iPhone|iPad/.test(navigator.platform || navigator.userAgent || '')) $$('.sb-kbd').forEach((k) => { k.textContent = 'Ctrl K'; });
+    showQuick();
+  }
 
   // directory: filters + favorites
   const dir = $('#dir');
