@@ -36,6 +36,8 @@ AI can produce a working prototype in an afternoon. Turning it into software you
 | [Prompt library](prompts/README.md) | Original prompts with objective, inputs, constraints, deliverables, validation and safety | 10 prompts |
 | [Workflows](workflows/README.md) | Step-by-step processes with approval checkpoints, failure modes and rollback | 5 workflows |
 | [Templates](templates/README.md) | AGENTS.md, CLAUDE.md, MCP config, env example, PRD, ADR, PR and review checklists | 9 templates |
+| [Learning paths](learning-paths/README.md) | Prerequisites, stages, exercises, mini-projects, self-assessment and completion criteria; no "expert in N days" promises | 3 paths |
+| [Examples](examples/README.md) | Small runnable examples with tests and a status line saying what was verified | 1 example |
 
 Counts are of what exists now, not of what is planned.
 
@@ -63,7 +65,7 @@ Easy first contributions: report a dead link, fix a licence or status, or sugges
 
 ## Roadmap
 
-Next: learning paths, AI application engineering guides (RAG, tool calling, evals, prompt-injection defence), small tested runnable examples, a searchable GitHub Pages site fed by the same JSON, and scheduled link-health reports. Details: [ROADMAP.md](ROADMAP.md) · Project memory for contributors and agents: [AGENTS.md](AGENTS.md) · Current state: [docs/STATUS.md](docs/STATUS.md) · [CHANGELOG](CHANGELOG.md).
+Next: more learning paths, AI application engineering guides (RAG, tool calling, evals, prompt-injection defence), small tested runnable examples, a searchable GitHub Pages site fed by the same JSON, and scheduled link-health reports. Details: [ROADMAP.md](ROADMAP.md) · Project memory for contributors and agents: [AGENTS.md](AGENTS.md) · Current state: [docs/STATUS.md](docs/STATUS.md) · [CHANGELOG](CHANGELOG.md).
 
 ## Project history
 

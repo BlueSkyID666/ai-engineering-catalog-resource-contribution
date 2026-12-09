@@ -4,7 +4,7 @@ Permanent project memory. Read this first, then [ROADMAP.md](ROADMAP.md), [CHANG
 
 ## Mission
 
-Brand: **Shiporix**. Full title: *Shiporix — Open-Source AI Engineering Toolkit*. Proposed repository name: `shiporix-ai-engineering-toolkit` (the brand is distinctive; the long name carries search intent). Metadata source of truth: [data/repo-metadata.json](data/repo-metadata.json).
+Brand: **Shiporix**. Full title: *Shiporix — Open-Source AI Engineering Toolkit*. Repository name: `shiporix-ai-engineering-toolkit` (the brand is distinctive; the long name carries search intent). Metadata source of truth: [data/repo-metadata.json](data/repo-metadata.json).
 
 Help developers, students, startups and teams learn, build, validate and ship reliable software using AI-assisted and agentic engineering workflows. Tagline: *From Vibe Coding to Production-Ready Software.* Brand line: *Learn. Build. Ship.*
 
@@ -16,7 +16,7 @@ Philosophy: AI accelerates engineering; it does not remove the need for engineer
 
 - Founder/owner: **MD. Arman Hossain** (GitHub: `rajucs`). Use exactly this form of the name for attribution in the README, website footer/about page, package metadata and release notes. Attribution is one line, never a sales pitch. Community value comes first; do not turn the project into a personal advertisement.
 - Origin: formerly `rajucs/Book-For-Programmers`, now `rajucs/shiporix-ai-engineering-toolkit` (history preserved: 755 stars / 204 forks at audit on 2026-12-09). New name `shiporix-ai-engineering-toolkit` (brand and name verified unused on GitHub, npm, PyPI and six TLDs on 2026-12-09; not a trademark clearance).
-- Default branch `main`. Work on `feat/*` or `maintenance/*` branches. Never force-push, rewrite history, delete branches/releases, or recreate the repo.
+- Default branch `main`. Work on `feat/*` or `maintenance/*` branches. Never force-push, rewrite history, delete pre-existing branches or releases, or recreate the repo. Short-lived work branches are merged through a pull request (CI must pass) and auto-deleted on merge, so `main` stays the only long-lived branch.
 
 ## Non-negotiable rules
 
@@ -36,7 +36,8 @@ Philosophy: AI accelerates engineering; it does not remove the need for engineer
 | Single source of truth | `data/resources.json` validated by `data/resources.schema.json` | README tables, directory pages and the future website must never disagree |
 | Generated pages | `tools/README.md`, `resources/README.md` via `npm run build` | CI fails if they are stale (`npm run check:built`) |
 | Tooling | Node ≥ 20, ESM, dev-dependencies `ajv` + `ajv-formats` only | Minimal, free, no build step |
-| Hand-written content | Markdown in `prompts/`, `workflows/`, `templates/` | Easy to review and contribute |
+| Hand-written content | Markdown in `prompts/`, `workflows/`, `templates/`, `learning-paths/` | Easy to review and contribute |
+| Examples | Self-contained folders in `examples/`, each with its own `package.json`, tests, `.env.example`, README with a Status line; run in CI | Independently runnable; "verified" only if tests pass |
 | Website (Phase 3) | Static, framework-free HTML/CSS/JS reading the JSON | Simple, no hosting cost, no tracking |
 | Licence | MIT for code/tooling/templates; CC BY 4.0 for written content and data (see LICENSING.md) | Templates are copied into other projects, so they must not require attribution; prose and prompts stay credited |
 
@@ -45,7 +46,7 @@ Philosophy: AI accelerates engineering; it does not remove the need for engineer
 - `npm run check` must pass (schema, duplicates, quality rules, generated-docs freshness, tests).
 - `npm run links` before claiming links are verified. 401/403/429/5xx/timeouts are *unverified*, never a reason to delete a resource; only repeated 404/410/DNS failures count as broken.
 - Cross-host redirects (`OFFSITE` in link-check output) must be reviewed by a human. Example: on 2026-12-09 `cursor.com/docs` redirected to another vendor's docs, so no Cursor docs link is listed.
-- Each prompt has the 7 required sections; each workflow has the 9 required sections (tests enforce this).
+- Each prompt has the 7 required sections; each workflow 9; each learning path 7; each example the required README sections (tests enforce this). External links in learning paths must already exist in `data/resources.json`.
 - Accessible by default: meaningful alt/`<title>` on graphics, sufficient contrast, no information conveyed by colour alone.
 
 ## Content conventions

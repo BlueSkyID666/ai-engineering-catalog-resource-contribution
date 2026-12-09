@@ -20,7 +20,7 @@ Source: [`data/repo-metadata.json`](../data/repo-metadata.json), validated by `n
 
 - **Description:** *Shiporix: an open-source AI engineering toolkit with verified AI coding tool data, reusable prompts, agentic workflows, AGENTS.md and CLAUDE.md templates, MCP config examples, and production-readiness checklists.* It names only what exists today.
 - **Topics (16 of GitHub's maximum 20):** lowercase letters, numbers and hyphens, 50 characters or fewer, per GitHub docs (checked 2026-12-09). Topics for content that does not exist yet (`rag`, `llm`, `context-engineering`, `learning-roadmap`, `ai-agents`) are held back until the content ships, so we never use misleading keywords.
-- **Social preview:** GitHub recommends 1280×640 px, PNG/JPG/GIF under 1 MB. Not yet produced; the owner uploads it in repository settings.
+- **Social preview:** GitHub recommends 1280×640 px, PNG/JPG/GIF under 1 MB. [`assets/social-preview.png`](../assets/social-preview.png) is 1280×640 and about 240 KB. The owner uploads it under Settings → Social preview (not possible via API).
 
 ## Search intent map: honest status
 
@@ -36,7 +36,7 @@ Every target topic needs a *useful* page that genuinely answers it. Pages that d
 | Vibe coding to production | [Idea to MVP](../workflows/idea-to-mvp.md), [readiness checklist](../templates/production-readiness-checklist.md) | exists; flagship article planned |
 | Claude Code prompts / OpenAI Codex workflows | Prompts and workflows are **tool-agnostic today**. Tool-specific pages must be written after re-verifying each tool's current official docs | planned |
 | Context engineering | none | planned (Phase 2) |
-| AI engineering roadmaps | none | planned (Phase 2 `learning-paths/`) |
+| AI engineering roadmaps | [learning-paths/](../learning-paths/README.md) (3 of 7) | partly exists |
 | RAG and AI application development | none | planned (Phase 2 `ai-applications/`) |
 
 ## Sustainable practices
