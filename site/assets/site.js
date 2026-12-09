@@ -71,6 +71,19 @@
       $('#count').textContent = `Showing ${shown} of ${dir.dataset.total}`;
       $('#empty').hidden = shown !== 0;
     };
+    const ft = $('.favtools');
+    if (ft) {
+      ft.hidden = false;
+      $('#fav-export').addEventListener('click', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ favorites: [...favs] }, null, 2)], { type: 'application/json' })); a.download = 'shiporix-favorites.json'; a.click(); URL.revokeObjectURL(a.href); });
+      $('#fav-import').addEventListener('change', async (e) => {
+        try {
+          const d = JSON.parse(await e.target.files[0].text()); const ids = new Set(cards.map((c) => c.dataset.id));
+          if (!Array.isArray(d.favorites)) throw new Error('bad file');
+          favs = new Set(d.favorites.filter((x) => typeof x === 'string' && ids.has(x))); store.set(key, [...favs]); cards.forEach(paintFav); apply();
+        } catch { alert('That file is not a valid Shiporix favorites export.'); }
+        e.target.value = '';
+      });
+    }
     Object.values(f).filter(Boolean).forEach((el) => el.addEventListener('input', apply));
     $('#f-reset').addEventListener('click', () => setTimeout(apply));
     apply();
