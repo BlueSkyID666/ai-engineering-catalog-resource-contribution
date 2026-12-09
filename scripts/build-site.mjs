@@ -15,7 +15,7 @@ const esc = (s = '') => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const cap = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-const NAV = [['tools/', 'Tools'], ['prompts/', 'Prompts'], ['workflows/', 'Workflows'], ['templates/', 'Templates'], ['learning-paths/', 'Paths'], ['resources/', 'Resources'], ['examples/', 'Examples']];
+const NAV = [['tools/', 'Tools'], ['prompts/', 'Prompts'], ['workflows/', 'Workflows'], ['ai-applications/', 'AI apps'], ['templates/', 'Templates'], ['learning-paths/', 'Paths'], ['resources/', 'Resources'], ['examples/', 'Examples']];
 const CAT = {
   'terminal-agent': 'Terminal coding agents', 'ai-ide': 'AI-powered IDEs and editors', 'open-source-assistant': 'Open-source coding assistants', 'local-model': 'Local models',
   mcp: 'MCP (Model Context Protocol)', 'agent-framework': 'Agent and AI application frameworks', 'browser-automation': 'Browser automation', 'testing-eval': 'Testing and evaluation',
@@ -39,6 +39,7 @@ function makeMarkdown(srcPath, links) {
         const ext = /^https?:/.test(h);
         return `<a href="${esc(h)}"${title ? ` title="${esc(title)}"` : ''}${ext ? ' rel="noopener"' : ''}>${t}</a>`;
       },
+      checkbox({ checked }) { return `<span class="box" role="img" aria-label="${checked ? 'Done' : 'To do'}">${checked ? '☑' : '☐'}</span> `; },
       html({ text }) { return esc(text); }, // repository Markdown never needs raw HTML on the site
     },
   });
@@ -73,7 +74,7 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
     for (const r of t.rows) { const l = mdLink(r[0]); if (l) byFile.set(l.href, r); }
     return { dir, idx, t, byFile, files: listMd(dir) };
   };
-  const S = { prompts: section('prompts'), workflows: section('workflows'), paths: section('learning-paths') };
+  const S = { prompts: section('prompts'), workflows: section('workflows'), paths: section('learning-paths'), apps: section('ai-applications') };
   const tplFiles = readdirSync(join(ROOT, 'templates')).filter((f) => f !== 'README.md').sort();
   const tplIdx = parseTable(read('templates/README.md'));
   const tplDesc = new Map(); for (const r of tplIdx.rows) for (const m of r[0].matchAll(/\]\(([^)]+)\)/g)) tplDesc.set(m[1], plain(r[1]));
@@ -81,7 +82,7 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
   const exIdx = section('examples'); // README index only; code lives on GitHub
 
   // --- link rewriting from repo-relative Markdown links to site pages or GitHub ---
-  const secMap = { prompts: 'prompts', workflows: 'workflows', 'learning-paths': 'learning-paths' };
+  const secMap = { prompts: 'prompts', workflows: 'workflows', 'learning-paths': 'learning-paths', 'ai-applications': 'ai-applications' };
   function links(src, href) {
     if (/^(https?:|mailto:)/.test(href)) return href;
     const [target, hash] = href.split('#'); const h = hash ? `#${hash}` : '';
@@ -206,11 +207,12 @@ ${fill(body, depth)}
   }
 
   // --- landing ---
-  const counts = { tools: data.filter((r) => r.type !== 'learning').length, learning: data.filter((r) => r.type === 'learning').length, prompts: S.prompts.files.length, workflows: S.workflows.files.length, templates: tplFiles.filter((f) => f !== 'mcp-config.md').length, paths: S.paths.files.length, examples: exIdx.t.rows.length };
+  const counts = { tools: data.filter((r) => r.type !== 'learning').length, learning: data.filter((r) => r.type === 'learning').length, prompts: S.prompts.files.length, workflows: S.workflows.files.length, templates: tplFiles.filter((f) => f !== 'mcp-config.md').length, paths: S.paths.files.length, apps: S.apps.files.length, examples: exIdx.t.rows.length };
   const flagged = data.filter((r) => r.status !== 'active');
   const tiles = [
     ['tools/', 'AI tools directory', `${counts.tools} verified, dated entries: coding agents, local models, MCP, frameworks, security.`],
     ['prompts/', 'Prompt library', `${counts.prompts} original prompts that demand evidence and validation.`],
+    ['ai-applications/', 'Building AI applications', `${counts.apps} guides for software that uses models: structured output, tools, prompt injection, evaluation.`],
     ['workflows/', 'Agentic workflows', `${counts.workflows} step-by-step processes with approval checkpoints and rollback.`],
     ['templates/', 'Templates', `${counts.templates} copy-ready files: AGENTS.md, CLAUDE.md, MCP config, checklists.`],
     ['learning-paths/', 'Learning paths', `${counts.paths} honestly paced paths with exercises and completion criteria.`],
@@ -255,7 +257,7 @@ ${fill(body, depth)}
       const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="__ROOT__${dir}/">${label}</a> <span aria-hidden="true">/</span> <span>${esc(title)}</span></nav>
 <article class="doc"><h1>${esc(title)}</h1>${makeMarkdown(src, links).parse(stripFirstH1(md))}</article>
 <p><a href="${REPO}/blob/main/${src}" rel="noopener">View or edit this page on GitHub</a></p>`;
-      page({ path: `${dir}/${slug}/`, title, description: (md.match(/## (?:Objective|Purpose)\n+([^\n]+)/) || [, desc])[1].slice(0, 200), body, depth: 2 });
+      page({ path: `${dir}/${slug}/`, title, description: (md.match(/## (?:Objective|Purpose|Why it matters)\n+([^\n]+)/) || [, desc])[1].slice(0, 200), body, depth: 2 });
       search.push({ t: title, s: desc, u: `${dir}/${slug}/`, k: label });
     }
     const intro = makeMarkdown(`${dir}/README.md`, links).parse(stripFirstH1(sec.t.intro)); const outro = makeMarkdown(`${dir}/README.md`, links).parse(sec.t.outro);
@@ -263,6 +265,7 @@ ${fill(body, depth)}
   }
   mdSection('prompts', 'prompts', 'Prompts', 'Developer Prompt Library', `${counts.prompts} original prompts for requirements, architecture, debugging, code review, security and more. Each with inputs, constraints, validation and safety.`, (r) => `${plain(r[1])}: ${plain(r[2])}`);
   mdSection('workflows', 'workflows', 'Workflows', 'Agentic Development Workflows', `${counts.workflows} step-by-step AI-assisted engineering workflows with human approval checkpoints, failure modes and rollback.`, (r) => plain(r[1]));
+  mdSection('apps', 'ai-applications', 'AI apps', 'Building AI Applications: Guides', `${counts.apps} guides for building software that uses language models: structured outputs, tool calling and agents, prompt injection and data safety, and evaluation.`, (r) => plain(r[1]));
   mdSection('paths', 'learning-paths', 'Learning paths', 'Learning Paths', `${counts.paths} practical learning paths from beginner to production engineering with AI, with exercises and completion criteria.`, (r) => `${plain(r[1])}. ${plain(r[2])}`);
 
   // --- templates ---

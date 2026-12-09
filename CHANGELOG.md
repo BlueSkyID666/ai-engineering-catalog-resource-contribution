@@ -26,5 +26,7 @@ Foundation merged to `main` via PR #6. No release published yet.
 
 - Website published on GitHub Pages; `pages.yml` deploys on every push to `main`.
 
+- `ai-applications/`: 5 guides (structured outputs, tool calling and agents, prompt injection and data safety, evaluation, AI-assisted vs AI-powered) grounded in OWASP and official provider docs; 7 new verified resource entries (52 total); site section and tests.
+
 ### Changed
 - Repository direction: from a (removed) book collection to an AI engineering toolkit. History preserved.
