@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/rajucs/Book-For-Programmers/data/resources.schema.json",
+  "title": "Awesome AI Engineering resources",
+  "type": "object",
+  "required": ["schemaVersion", "resources"],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "generatedBy": { "type": "string" },
+    "resources": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/resource" } }
+  },
+  "$defs": {
+    "resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "name", "type", "category", "summary", "url", "openSource", "cost", "level", "status", "lastVerified"],
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+        "name": { "type": "string", "minLength": 2 },
+        "type": { "enum": ["tool", "spec", "learning"] },
+        "category": { "enum": ["terminal-agent", "ai-ide", "open-source-assistant", "local-model", "mcp", "agent-framework", "browser-automation", "testing-eval", "security", "standards", "ai-apps", "git", "fundamentals", "architecture", "devops", "accessibility", "web-performance"] },
+        "summary": { "type": "string", "minLength": 20, "maxLength": 300 },
+        "url": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "docs": { "type": "string", "format": "uri", "pattern": "^https://" },
+        "repo": { "type": "string", "pattern": "^https://github\\.com/[^/]+/[^/]+$" },
+        "openSource": { "type": ["boolean", "null"], "description": "null = not verified" },
+        "license": { "type": "string", "description": "SPDX id as reported by GitHub; omit if unknown" },
+        "cost": { "enum": ["free-software", "free-to-read", "see-vendor"], "description": "free-software = open-source licence (model/API usage may still cost money). Never a price guess." },
+        "costUrl": { "type": "string", "pattern": "^https://" },
+        "level": { "type": "array", "minItems": 1, "uniqueItems": true, "items": { "enum": ["beginner", "intermediate", "advanced"] } },
+        "status": { "enum": ["active", "restricted", "archived"], "description": "restricted = availability or audience has narrowed; read notes" },
+        "lastVerified": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notes": { "type": "string" },
+        "tags": { "type": "array", "items": { "type": "string" }, "uniqueItems": true }
+      },
+      "allOf": [
+        { "if": { "properties": { "openSource": { "const": true } }, "required": ["openSource"] }, "then": { "required": ["repo"] } },
+        { "if": { "properties": { "status": { "enum": ["archived", "restricted"] } }, "required": ["status"] }, "then": { "required": ["notes"] } }
+      ]
+    }
+  }
+}

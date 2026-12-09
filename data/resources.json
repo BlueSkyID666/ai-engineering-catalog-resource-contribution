@@ -1,0 +1,1021 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "hand-curated",
+  "resources": [
+    {
+      "id": "claude-code",
+      "name": "Claude Code",
+      "type": "tool",
+      "category": "terminal-agent",
+      "summary": "Anthropic's agentic coding tool that reads a codebase, edits files, runs commands and integrates with development tools.",
+      "url": "https://claude.com/product/claude-code",
+      "docs": "https://code.claude.com/docs/en/overview",
+      "repo": "https://github.com/anthropics/claude-code",
+      "openSource": false,
+      "cost": "see-vendor",
+      "costUrl": "https://claude.com/pricing",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "The public repository has no open-source license (GitHub reports none); treat as proprietary.",
+      "tags": [
+        "anthropic",
+        "cli",
+        "agent",
+        "mcp"
+      ]
+    },
+    {
+      "id": "openai-codex",
+      "name": "OpenAI Codex (CLI)",
+      "type": "tool",
+      "category": "terminal-agent",
+      "summary": "OpenAI's coding agent that runs in the terminal, with IDE and cloud variants.",
+      "url": "https://openai.com/codex/",
+      "docs": "https://developers.openai.com/codex/cli",
+      "repo": "https://github.com/openai/codex",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "cost": "see-vendor",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "The CLI is Apache-2.0; usage requires an account or API access, see vendor. The developers.openai.com docs URL redirects to learn.chatgpt.com.",
+      "tags": [
+        "openai",
+        "cli",
+        "agent"
+      ]
+    },
+    {
+      "id": "cursor",
+      "name": "Cursor",
+      "type": "tool",
+      "category": "ai-ide",
+      "summary": "AI coding editor/agent product from Anysphere.",
+      "url": "https://cursor.com/",
+      "openSource": false,
+      "cost": "see-vendor",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "restricted",
+      "lastVerified": "2026-12-09",
+      "notes": "As of the verification date cursor.com/docs and cursor.com/pricing redirect to another vendor's (Grok) pages, so no Cursor documentation or pricing link is listed. Re-check before publishing details.",
+      "tags": [
+        "ide",
+        "agent"
+      ]
+    },
+    {
+      "id": "github-copilot",
+      "name": "GitHub Copilot",
+      "type": "tool",
+      "category": "ai-ide",
+      "summary": "GitHub's AI assistant: completions, chat and agent features in IDEs and on github.com.",
+      "url": "https://github.com/features/copilot",
+      "docs": "https://docs.github.com/en/copilot",
+      "openSource": false,
+      "cost": "see-vendor",
+      "costUrl": "https://github.com/features/copilot/plans",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "github",
+        "ide",
+        "agent"
+      ]
+    },
+    {
+      "id": "gemini-cli",
+      "name": "Gemini CLI",
+      "type": "tool",
+      "category": "terminal-agent",
+      "summary": "Open-source Google terminal agent, now maintained for Gemini Code Assist Standard/Enterprise and Code Assist for GitHub.",
+      "url": "https://geminicli.com/",
+      "docs": "https://geminicli.com/docs/",
+      "repo": "https://github.com/google-gemini/gemini-cli",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "cost": "see-vendor",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "restricted",
+      "lastVerified": "2026-12-09",
+      "notes": "Per its README: free individual access and Google AI Pro/Ultra moved to Antigravity CLI on 2026-06-18; the README says Gemini CLI is not optimized for Gemini 4+. Check which CLI matches your account before installing.",
+      "tags": [
+        "google",
+        "cli"
+      ]
+    },
+    {
+      "id": "antigravity-cli",
+      "name": "Antigravity CLI",
+      "type": "tool",
+      "category": "terminal-agent",
+      "summary": "Google's interactive multi-agent coding terminal (command: agy), the successor path for free and Google AI Pro/Ultra users of Gemini CLI.",
+      "url": "https://antigravity.google/product/antigravity-cli",
+      "docs": "https://antigravity.google/docs/cli/gcli-migration",
+      "openSource": null,
+      "cost": "see-vendor",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Licensing and pricing not verified; see vendor pages. Documentation link is the Gemini CLI migration guide.",
+      "tags": [
+        "google",
+        "cli",
+        "agent"
+      ]
+    },
+    {
+      "id": "opencode",
+      "name": "OpenCode",
+      "type": "tool",
+      "category": "terminal-agent",
+      "summary": "Open-source coding agent for the terminal that works with many model providers.",
+      "url": "https://opencode.ai/",
+      "docs": "https://opencode.ai/docs/",
+      "repo": "https://github.com/anomalyco/opencode",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Repository moved from sst/opencode to anomalyco/opencode. Model usage is billed by whichever provider you configure.",
+      "tags": [
+        "cli",
+        "agent",
+        "open-source"
+      ]
+    },
+    {
+      "id": "aider",
+      "name": "Aider",
+      "type": "tool",
+      "category": "terminal-agent",
+      "summary": "Open-source AI pair-programming tool in the terminal that edits files in a git repository and commits changes.",
+      "url": "https://aider.chat/",
+      "docs": "https://aider.chat/docs/",
+      "repo": "https://github.com/Aider-AI/aider",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "cost": "free-software",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Last repository push observed: 2026-05-22. Check recent activity before relying on it for new model support.",
+      "tags": [
+        "cli",
+        "git",
+        "open-source"
+      ]
+    },
+    {
+      "id": "continue",
+      "name": "Continue",
+      "type": "tool",
+      "category": "open-source-assistant",
+      "summary": "Open-source assistant for IDEs and CI with configurable models and rules.",
+      "url": "https://www.continue.dev/",
+      "docs": "https://docs.continue.dev/",
+      "repo": "https://github.com/continuedev/continue",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "cost": "free-software",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "ide",
+        "open-source"
+      ]
+    },
+    {
+      "id": "cline",
+      "name": "Cline",
+      "type": "tool",
+      "category": "open-source-assistant",
+      "summary": "Open-source coding agent for the editor with permissioned file edits and command execution.",
+      "url": "https://cline.bot/",
+      "docs": "https://docs.cline.bot/cline-overview",
+      "repo": "https://github.com/cline/cline",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "cost": "free-software",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "ide",
+        "agent",
+        "open-source"
+      ]
+    },
+    {
+      "id": "roo-code",
+      "name": "Roo Code",
+      "type": "tool",
+      "category": "open-source-assistant",
+      "summary": "Editor-based multi-mode coding agent. Its repository is archived (read-only).",
+      "url": "https://roocodeinc.github.io/Roo-Code/",
+      "docs": "https://roocodeinc.github.io/Roo-Code/",
+      "repo": "https://github.com/RooCodeInc/Roo-Code",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "archived",
+      "lastVerified": "2026-12-09",
+      "notes": "GitHub reports the repository as archived (last push 2026-05-15). Listed for awareness and migration, not as a recommendation.",
+      "tags": [
+        "ide",
+        "agent",
+        "archived"
+      ]
+    },
+    {
+      "id": "goose",
+      "name": "goose",
+      "type": "tool",
+      "category": "open-source-assistant",
+      "summary": "Open-source, extensible AI agent that installs, executes, edits and tests with any LLM.",
+      "url": "https://goose-docs.ai/",
+      "docs": "https://goose-docs.ai/",
+      "repo": "https://github.com/aaif-goose/goose",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Repository now lives under aaif-goose (previously block/goose).",
+      "tags": [
+        "agent",
+        "open-source"
+      ]
+    },
+    {
+      "id": "ollama",
+      "name": "Ollama",
+      "type": "tool",
+      "category": "local-model",
+      "summary": "Run open-weight language models locally with a simple CLI and local HTTP API.",
+      "url": "https://ollama.com/",
+      "docs": "https://docs.ollama.com/",
+      "repo": "https://github.com/ollama/ollama",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Individual models have their own licenses.",
+      "tags": [
+        "local",
+        "inference"
+      ]
+    },
+    {
+      "id": "llama-cpp",
+      "name": "llama.cpp",
+      "type": "tool",
+      "category": "local-model",
+      "summary": "C/C++ inference engine for running GGUF models on consumer hardware.",
+      "url": "https://github.com/ggml-org/llama.cpp",
+      "repo": "https://github.com/ggml-org/llama.cpp",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Individual models have their own licenses.",
+      "tags": [
+        "local",
+        "inference"
+      ]
+    },
+    {
+      "id": "lm-studio",
+      "name": "LM Studio",
+      "type": "tool",
+      "category": "local-model",
+      "summary": "Desktop app for downloading and running local models.",
+      "url": "https://lmstudio.ai/",
+      "openSource": null,
+      "cost": "see-vendor",
+      "level": [
+        "beginner",
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Licensing and pricing not verified; see vendor site.",
+      "tags": [
+        "local",
+        "desktop"
+      ]
+    },
+    {
+      "id": "mcp-spec",
+      "name": "Model Context Protocol",
+      "type": "spec",
+      "category": "mcp",
+      "summary": "Open protocol for connecting AI applications to tools and data sources. Official documentation and specification.",
+      "url": "https://modelcontextprotocol.io/",
+      "docs": "https://modelcontextprotocol.io/specification/latest",
+      "repo": "https://github.com/modelcontextprotocol/modelcontextprotocol",
+      "openSource": true,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "The 'latest' specification link currently resolves to the 2026-07-28 revision. Repository license is reported as non-standard (NOASSERTION); read the repository LICENSE.",
+      "tags": [
+        "protocol",
+        "standard"
+      ]
+    },
+    {
+      "id": "mcp-servers",
+      "name": "MCP reference servers",
+      "type": "tool",
+      "category": "mcp",
+      "summary": "Reference MCP server implementations maintained with the protocol; the README points to the MCP Registry for published servers.",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "repo": "https://github.com/modelcontextprotocol/servers",
+      "openSource": true,
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "README states these are reference/educational implementations, not production-ready solutions. License reported as NOASSERTION; read the repository LICENSE.",
+      "tags": [
+        "mcp",
+        "reference"
+      ]
+    },
+    {
+      "id": "github-mcp-server",
+      "name": "GitHub MCP Server",
+      "type": "tool",
+      "category": "mcp",
+      "summary": "GitHub's official MCP server for repository, issue and pull-request access from AI tools.",
+      "url": "https://github.com/github/github-mcp-server",
+      "repo": "https://github.com/github/github-mcp-server",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Grant the narrowest token scopes that work; review what the tools can write.",
+      "tags": [
+        "mcp",
+        "github"
+      ]
+    },
+    {
+      "id": "playwright-mcp",
+      "name": "Playwright MCP",
+      "type": "tool",
+      "category": "mcp",
+      "summary": "MCP server from Microsoft that lets agents drive a browser through Playwright.",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "repo": "https://github.com/microsoft/playwright-mcp",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "mcp",
+        "browser"
+      ]
+    },
+    {
+      "id": "langgraph",
+      "name": "LangGraph",
+      "type": "tool",
+      "category": "agent-framework",
+      "summary": "Framework for building stateful, controllable agent workflows as graphs.",
+      "url": "https://langchain-ai.github.io/langgraph/",
+      "docs": "https://langchain-ai.github.io/langgraph/",
+      "repo": "https://github.com/langchain-ai/langgraph",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "python",
+        "agents"
+      ]
+    },
+    {
+      "id": "openai-agents-python",
+      "name": "OpenAI Agents SDK (Python)",
+      "type": "tool",
+      "category": "agent-framework",
+      "summary": "OpenAI's lightweight SDK for multi-agent workflows with tools, handoffs and guardrails.",
+      "url": "https://openai.github.io/openai-agents-python/",
+      "docs": "https://openai.github.io/openai-agents-python/",
+      "repo": "https://github.com/openai/openai-agents-python",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Model usage is billed by the provider you configure.",
+      "tags": [
+        "python",
+        "agents"
+      ]
+    },
+    {
+      "id": "claude-agent-sdk-python",
+      "name": "Claude Agent SDK (Python)",
+      "type": "tool",
+      "category": "agent-framework",
+      "summary": "Anthropic's SDK for building agents on the same agent loop that powers Claude Code.",
+      "url": "https://github.com/anthropics/claude-agent-sdk-python",
+      "repo": "https://github.com/anthropics/claude-agent-sdk-python",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Model usage is billed by Anthropic.",
+      "tags": [
+        "python",
+        "agents"
+      ]
+    },
+    {
+      "id": "vercel-ai-sdk",
+      "name": "Vercel AI SDK",
+      "type": "tool",
+      "category": "agent-framework",
+      "summary": "TypeScript toolkit for building AI applications with streaming, structured output and tool calling.",
+      "url": "https://ai-sdk.dev/",
+      "docs": "https://ai-sdk.dev/",
+      "repo": "https://github.com/vercel/ai",
+      "openSource": true,
+      "cost": "free-software",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "GitHub's license detection returns NOASSERTION; read the repository LICENSE.",
+      "tags": [
+        "typescript",
+        "nextjs"
+      ]
+    },
+    {
+      "id": "pydantic-ai",
+      "name": "Pydantic AI",
+      "type": "tool",
+      "category": "agent-framework",
+      "summary": "Python agent framework built around typed, validated outputs.",
+      "url": "https://pydantic.dev/docs/ai/overview/",
+      "docs": "https://pydantic.dev/docs/ai/overview/",
+      "repo": "https://github.com/pydantic/pydantic-ai",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "python",
+        "structured-output"
+      ]
+    },
+    {
+      "id": "llamaindex",
+      "name": "LlamaIndex",
+      "type": "tool",
+      "category": "agent-framework",
+      "summary": "Framework for building RAG pipelines and agents over your own data.",
+      "url": "https://developers.llamaindex.ai/python/framework/",
+      "docs": "https://developers.llamaindex.ai/python/framework/",
+      "repo": "https://github.com/run-llama/llama_index",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "python",
+        "rag"
+      ]
+    },
+    {
+      "id": "browser-use",
+      "name": "browser-use",
+      "type": "tool",
+      "category": "browser-automation",
+      "summary": "Open-source Python library that lets AI agents control a web browser.",
+      "url": "https://github.com/browser-use/browser-use",
+      "repo": "https://github.com/browser-use/browser-use",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Browser agents act with your logged-in sessions: use isolated profiles and least privilege.",
+      "tags": [
+        "browser",
+        "agents"
+      ]
+    },
+    {
+      "id": "playwright",
+      "name": "Playwright",
+      "type": "tool",
+      "category": "testing-eval",
+      "summary": "End-to-end browser testing framework; the base for most browser-agent tooling.",
+      "url": "https://playwright.dev/",
+      "docs": "https://playwright.dev/",
+      "repo": "https://github.com/microsoft/playwright",
+      "openSource": true,
+      "license": "Apache-2.0",
+      "cost": "free-software",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "testing",
+        "e2e"
+      ]
+    },
+    {
+      "id": "promptfoo",
+      "name": "promptfoo",
+      "type": "tool",
+      "category": "testing-eval",
+      "summary": "CLI and library for evaluating prompts and models and red-teaming LLM applications.",
+      "url": "https://www.promptfoo.dev/",
+      "docs": "https://www.promptfoo.dev/",
+      "repo": "https://github.com/promptfoo/promptfoo",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "eval",
+        "red-team"
+      ]
+    },
+    {
+      "id": "gitleaks",
+      "name": "Gitleaks",
+      "type": "tool",
+      "category": "security",
+      "summary": "Open-source scanner that detects hard-coded secrets in git repositories.",
+      "url": "https://github.com/gitleaks/gitleaks",
+      "repo": "https://github.com/gitleaks/gitleaks",
+      "openSource": true,
+      "license": "MIT",
+      "cost": "free-software",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "secrets",
+        "ci"
+      ]
+    },
+    {
+      "id": "owasp-llm-top-10",
+      "name": "OWASP Top 10 for LLM Applications",
+      "type": "learning",
+      "category": "security",
+      "summary": "OWASP's catalogue of the most critical security risks for LLM-based applications, including prompt injection.",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "llm",
+        "security"
+      ]
+    },
+    {
+      "id": "owasp-cheatsheets",
+      "name": "OWASP Cheat Sheet Series",
+      "type": "learning",
+      "category": "security",
+      "summary": "Concise, practical security guidance on authentication, sessions, injection, secrets and more.",
+      "url": "https://cheatsheetseries.owasp.org/",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "web-security"
+      ]
+    },
+    {
+      "id": "owasp-top-ten",
+      "name": "OWASP Top Ten",
+      "type": "learning",
+      "category": "security",
+      "summary": "Awareness document for the most critical web application security risks.",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "web-security"
+      ]
+    },
+    {
+      "id": "agents-md",
+      "name": "AGENTS.md",
+      "type": "spec",
+      "category": "standards",
+      "summary": "Simple, open format for giving coding agents project instructions; used across many tools.",
+      "url": "https://agents.md/",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "config",
+        "agents"
+      ]
+    },
+    {
+      "id": "claude-docs",
+      "name": "Claude developer documentation",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official documentation for the Claude API, tool use, prompt engineering and agents.",
+      "url": "https://platform.claude.com/docs/en/home",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "api",
+        "anthropic"
+      ]
+    },
+    {
+      "id": "openai-api-docs",
+      "name": "OpenAI API documentation",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official documentation for OpenAI models, the API and guides.",
+      "url": "https://developers.openai.com/api/docs",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "api",
+        "openai"
+      ]
+    },
+    {
+      "id": "gemini-api-docs",
+      "name": "Gemini API documentation",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Official Gemini API documentation (resolves to Google AI Studio docs).",
+      "url": "https://ai.google.dev/gemini-api/docs",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "api",
+        "google"
+      ]
+    },
+    {
+      "id": "hf-learn",
+      "name": "Hugging Face Learn",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Free courses on LLMs, agents, diffusion and more from Hugging Face.",
+      "url": "https://huggingface.co/learn",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "course",
+        "models"
+      ]
+    },
+    {
+      "id": "deeplearning-ai-courses",
+      "name": "DeepLearning.AI courses",
+      "type": "learning",
+      "category": "ai-apps",
+      "summary": "Courses and short courses on LLM applications, RAG and agents.",
+      "url": "https://www.deeplearning.ai/courses",
+      "openSource": null,
+      "cost": "see-vendor",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "notes": "Free/paid status varies per course; check each course page.",
+      "tags": [
+        "course"
+      ]
+    },
+    {
+      "id": "pro-git",
+      "name": "Pro Git",
+      "type": "learning",
+      "category": "git",
+      "summary": "The Pro Git book, free to read online.",
+      "url": "https://git-scm.com/book/en/v2",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "git"
+      ]
+    },
+    {
+      "id": "roadmap-sh",
+      "name": "roadmap.sh",
+      "type": "learning",
+      "category": "fundamentals",
+      "summary": "Community-driven learning roadmaps for developer roles and skills.",
+      "url": "https://roadmap.sh/",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "roadmap"
+      ]
+    },
+    {
+      "id": "twelve-factor",
+      "name": "The Twelve-Factor App",
+      "type": "learning",
+      "category": "architecture",
+      "summary": "Methodology for building portable, deployable software-as-a-service apps.",
+      "url": "https://12factor.net/",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "architecture",
+        "deployment"
+      ]
+    },
+    {
+      "id": "google-sre-book",
+      "name": "Site Reliability Engineering (Google)",
+      "type": "learning",
+      "category": "devops",
+      "summary": "Google's SRE book, free to read online: monitoring, incident response, postmortems.",
+      "url": "https://sre.google/sre-book/table-of-contents/",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "sre",
+        "operations"
+      ]
+    },
+    {
+      "id": "docker-learn",
+      "name": "Docker documentation: Learn",
+      "type": "learning",
+      "category": "devops",
+      "summary": "Official getting-started and learning material for Docker.",
+      "url": "https://docs.docker.com/learn/",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "docker",
+        "containers"
+      ]
+    },
+    {
+      "id": "mdn-accessibility",
+      "name": "MDN: Accessibility",
+      "type": "learning",
+      "category": "accessibility",
+      "summary": "Mozilla's guides to building accessible web content.",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/Accessibility",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "a11y"
+      ]
+    },
+    {
+      "id": "web-dev-learn",
+      "name": "web.dev Learn",
+      "type": "learning",
+      "category": "web-performance",
+      "summary": "Google's free courses on HTML, CSS, accessibility, performance and more.",
+      "url": "https://web.dev/learn",
+      "openSource": null,
+      "cost": "free-to-read",
+      "level": [
+        "beginner",
+        "intermediate",
+        "advanced"
+      ],
+      "status": "active",
+      "lastVerified": "2026-12-09",
+      "tags": [
+        "web",
+        "performance"
+      ]
+    }
+  ]
+}
