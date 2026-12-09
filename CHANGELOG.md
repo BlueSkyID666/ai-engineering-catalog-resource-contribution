@@ -24,5 +24,7 @@ Foundation merged to `main` via PR #6. No release published yet.
 
 - Static website generator and design (`scripts/build-site.mjs`, `site/`), preview server, manual `pages.yml` deploy workflow; 19 new tests (site, accessibility, JS behaviour).
 
+- Website published on GitHub Pages; `pages.yml` deploys on every push to `main`.
+
 ### Changed
 - Repository direction: from a (removed) book collection to an AI engineering toolkit. History preserved.

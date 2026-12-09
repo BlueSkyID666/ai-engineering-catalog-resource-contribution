@@ -30,7 +30,7 @@ Status key: ✅ done · 🟡 partial · ⬜ not started. Detail and validation r
 ## Phase 3: Website 🟡
 - ✅ Static site built from `data/*.json` and the Markdown (`scripts/build-site.mjs`): landing, tools and resources directories with search and filters, prompts (copy), workflows, templates (copy and download), learning paths, examples index, favourites in localStorage, light/dark, mobile menu, SEO/Open Graph/sitemap/robots
 - ✅ Automated checks: metadata, internal links and anchors, privacy (no trackers), WCAG AA contrast of both themes, axe-core on every page, JS behaviour tests
-- ⬜ Publish on GitHub Pages (needs owner to enable; `pages.yml` is manual-only until then)
+- ✅ Published on GitHub Pages (2026-12-09); auto-deploys on push to `main`
 - ⬜ Real-browser/Lighthouse audit and keyboard-navigation pass by a human
 - ⬜ Custom domain (optional, owner)
 

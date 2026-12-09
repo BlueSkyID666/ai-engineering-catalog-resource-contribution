@@ -3,7 +3,7 @@
 Last updated: 2026-12-09 · Default branch `main` is the only branch. Foundation merged via PR #6 (CI green on GitHub). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` (stars/forks/history preserved; old URL redirects). Auto-delete of merged branches is enabled.
 
 ## Completed
-- Website generator (Phase 3): 36 pages from the same data/Markdown; tested (metadata, links, privacy, contrast, axe-core, JS behaviour). Not deployed.
+- Website generator (Phase 3): 36 pages from the same data/Markdown; tested (metadata, links, privacy, contrast, axe-core, JS behaviour). **Deployed to GitHub Pages** (live URL checked: all key pages, assets, sitemap return 200; 404 page works).
 - Phase 2 started: 3 learning paths, `examples/structured-output-guard`, social preview PNG (not yet uploaded to GitHub settings).
 - Licensing (LICENSE, LICENSE-CONTENT, LICENSING.md).
 - Phase 0 audit ([AUDIT.md](AUDIT.md)).
@@ -43,7 +43,7 @@ Remaining prompts (API design, backend, frontend, UI/UX, accessibility, SEO, per
 1. **Repository name.** Owner chose brand **Shiporix**, repo `shiporix-ai-engineering-toolkit`. Availability verified (see [DISCOVERABILITY.md](DISCOVERABILITY.md)); trademark/domain checks are the owner's to do. **Renamed 2026-12-09.**
 2. ~~Licence~~ Decided: MIT (code, tooling, templates) + CC BY 4.0 (content, data). See [LICENSING.md](../LICENSING.md). Not legal advice; the owner may wish to have it reviewed.
 3. ~~Merge/push~~ Done via PR #6.
-4. **GitHub features:** Pages (site is ready; `pages.yml` is manual-only; set Settings → Pages → Source: GitHub Actions, then run the workflow), Discussions, private vulnerability reporting (SECURITY.md assumes it): not enabled; owner to decide. Social preview upload is also a manual settings step.
+4. **GitHub features:** Pages is **live** at https://rajucs.github.io/shiporix-ai-engineering-toolkit/ (deployed 2026-12-09 via `pages.yml`, now automatic on push to `main`), Discussions, private vulnerability reporting (SECURITY.md assumes it): not enabled; owner to decide. Social preview upload is also a manual settings step.
 5. ~~Description and topics~~ Applied on 2026-12-09 (16 topics; those for unbuilt content are held back).
 6. **Issue #5** ("Where are the books?"): suggested reply once relaunched: *"The book collection was removed because of copyright concerns. This repository is being rebuilt as an AI engineering toolkit that links only to official and legally free resources. See the README."*
 7. **Maintainer contact** for the Code of Conduct and Security policy beyond GitHub's own tools.
