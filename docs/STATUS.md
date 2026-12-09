@@ -1,0 +1,45 @@
+# Project status
+
+Last updated: 2026-12-09 · Branch: `feat/ai-engineering-foundation` (pushed to origin; **not merged** to `main`). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` on 2026-12-09 (stars/forks/history preserved; old URL redirects).
+
+## Completed
+- Phase 0 audit ([AUDIT.md](AUDIT.md)).
+- Data layer: `data/resources.json` (45 entries: 28 tools, 2 specs, 15 learning) + JSON Schema + validators + generator + tests.
+- Pages: `tools/`, `resources/` (generated), `prompts/` (10), `workflows/` (5), `templates/` (9).
+- Governance: AGENTS.md, ROADMAP, CHANGELOG, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue forms, PR template, CI and weekly link-health workflows (**not yet run on GitHub**).
+- README and accessible SVG banner (rendered and checked in Chrome).
+
+## Validation results (2026-12-09, local)
+| Check | Result |
+|---|---|
+| `npm run validate` (schema, duplicates, quality rules) | pass, 45 resources |
+| `npm run check:built` | pass |
+| `npm test` | 10 of 10 pass. Mutation-checked: a broken prompt heading, a fake token and a dead relative link each made the suite fail |
+| `npm run links` (data URLs) | 76 checked: 76 ok, 0 broken, 0 unverified; 2 off-site redirects reviewed (Codex docs, Gemini API docs), both noted in entries |
+| `npm run links:md` (prose links) | 88 checked, 85 ok; the only 404s are the 2 CI-badge URLs, which cannot resolve until `ci.yml` exists on GitHub. (An unauthenticated `/stargazers` URL also returned 404, so the badge now links to the repo root.) |
+| CI/link-health workflows on GitHub | **not run** (nothing pushed) |
+| Website, accessibility audit, example apps | not built |
+
+## Current priorities
+1. Owner review and decisions below.
+2. Run `npm run links:md` and fix findings in prose files.
+3. Phase 2: learning paths, AI-application guides, first runnable tested example.
+
+## Pending
+Remaining prompts (API design, backend, frontend, UI/UX, accessibility, SEO, performance, refactoring, docs, deployment/DevOps) · 10 more workflows · 8 more templates (incl. Cursor rules after re-verifying format) · learning paths · ai-applications · examples · website · social preview PNG · repo description/topics · launch plan review.
+
+## Known issues
+- Counts in README ("30 entries", "10 prompts", ...) are hand-maintained. A future task should generate them.
+- Public profile attribution (LinkedIn, GitHub profile) must be updated by the owner.
+- `data/resources.json` `lastVerified` covers site/repo reachability and GitHub-reported licence/archive status, not a deep review of each product's feature claims.
+- Cursor: docs and pricing links omitted because they redirect to another vendor's pages; needs human clarification.
+- `link-health.yml` uses `--md` which also checks example URLs in prose; may produce noise on first run.
+
+## Unresolved decisions (owner)
+1. **Repository name.** Owner chose brand **Shiporix**, repo `shiporix-ai-engineering-toolkit`. Availability verified (see [DISCOVERABILITY.md](DISCOVERABILITY.md)); trademark/domain checks are the owner's to do. **Renamed 2026-12-09.**
+2. **Licence.** Proposal: MIT (code) + CC BY 4.0 (written content). A licence file has *not* been added.
+3. **Merge/push** of the foundation branch to `main`, and whether to open a PR first.
+4. **GitHub features:** Pages, Discussions, private vulnerability reporting (SECURITY.md assumes it).
+5. **Description and topics:** drafted in `data/repo-metadata.json`; limits for topics verified against GitHub docs; **not applied**.
+6. **Issue #5** ("Where are the books?"): suggested reply once relaunched: *"The book collection was removed because of copyright concerns. This repository is being rebuilt as an AI engineering toolkit that links only to official and legally free resources. See the README."*
+7. **Maintainer contact** for the Code of Conduct and Security policy beyond GitHub's own tools.
