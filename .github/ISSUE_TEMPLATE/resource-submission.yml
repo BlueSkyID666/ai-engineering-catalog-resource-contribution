@@ -1,0 +1,34 @@
+name: Resource submission
+description: Suggest a tool, doc, course or other resource
+labels: [resource]
+body:
+  - type: input
+    id: name
+    attributes: { label: Name }
+    validations: { required: true }
+  - type: input
+    id: url
+    attributes: { label: Official URL (https), description: "Official site or repository only" }
+    validations: { required: true }
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options: [Terminal coding agent, AI IDE, Open-source assistant, Local model, MCP, Agent framework, Browser automation, Testing/eval, Security, Learning resource, Other]
+    validations: { required: true }
+  - type: textarea
+    id: why
+    attributes: { label: Why is it useful?, description: "What problem does it solve? Who is it for?" }
+    validations: { required: true }
+  - type: textarea
+    id: facts
+    attributes: { label: Licence / cost / status, description: "Only what you verified. Link the licence file or pricing page. Say 'unknown' if unsure; do not guess." }
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirm
+      options:
+        - label: It is legally and freely accessible (no pirated or leaked material)
+          required: true
+        - label: I am affiliated with it / I am not affiliated with it (state which in "Why")
+          required: false

@@ -1,0 +1,33 @@
+# Weekly link health report. Reports only: it never edits or removes resources.
+name: Link health
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Check links
+        id: links
+        run: |
+          set +e
+          node scripts/check-links.mjs --data --md | tee report.txt
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+      - name: Open or update an issue on failures
+        if: steps.links.outputs.code != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          body="Automated weekly link check found hard failures (404/410/DNS after retries). Review manually; do not remove entries on a single failure.\n\n\`\`\`\n$(grep -E '^broken|warning|checked=' report.txt | head -60)\n\`\`\`"
+          gh label create link-health --color FBCA04 --description 'Automated link report' 2>/dev/null || true
+          existing=$(gh issue list --label link-health --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then gh issue comment "$existing" --body "$(printf "$body")"; else gh issue create --title "Link health report" --label link-health --body "$(printf "$body")"; fi

@@ -1,0 +1,15 @@
+name: Correction or broken link
+description: Something is wrong, outdated or no longer available
+labels: [correction]
+body:
+  - type: input
+    id: where
+    attributes: { label: Where (file or resource name) }
+    validations: { required: true }
+  - type: textarea
+    id: what
+    attributes: { label: What is wrong, and what is the correct information? }
+    validations: { required: true }
+  - type: input
+    id: source
+    attributes: { label: Official source URL for the correction }

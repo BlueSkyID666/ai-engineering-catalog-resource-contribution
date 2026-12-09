@@ -1,0 +1,15 @@
+name: Bug report
+description: A script, example or generated page misbehaves
+labels: [bug]
+body:
+  - type: textarea
+    id: expected
+    attributes: { label: What did you expect, and what happened? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to reproduce, description: Commands and output (remove any secrets) }
+    validations: { required: true }
+  - type: input
+    id: env
+    attributes: { label: Environment, placeholder: "OS, Node version" }
