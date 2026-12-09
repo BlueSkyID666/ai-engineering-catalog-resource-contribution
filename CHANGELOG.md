@@ -16,5 +16,7 @@ Foundation merged to `main` via PR #6. No release published yet.
 - Repository banner (`assets/banner.svg`) and new README.
 - Brand decision: **Shiporix — Open-Source AI Engineering Toolkit**; `data/repo-metadata.json` (description and topics, validated by tests) and `docs/DISCOVERABILITY.md`.
 
+- Licensing: MIT for code/templates, CC BY 4.0 for content (`LICENSE`, `LICENSE-CONTENT`, `LICENSING.md`).
+
 ### Changed
 - Repository direction: from a (removed) book collection to an AI engineering toolkit. History preserved.

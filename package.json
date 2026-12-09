@@ -2,6 +2,8 @@
   "name": "shiporix-ai-engineering-toolkit",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
+  "author": "MD. Arman Hossain",
   "description": "Tooling for the Shiporix repository: data validation, README generation, link checks.",
   "type": "module",
   "engines": { "node": ">=20" },

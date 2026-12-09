@@ -25,3 +25,11 @@ test('brand and founder attribution are consistent across README, AGENTS.md and 
   assert.match(read('assets/banner.svg'), new RegExp(m.brand));
   assert.match(read('assets/banner.svg'), /Learn\.\s+Build\.\s+Ship\./);
 });
+
+test('licence files exist and README points to them', () => {
+  assert.match(read('LICENSE'), /MIT License/);
+  assert.match(read('LICENSE-CONTENT'), /Attribution 4\.0 International/);
+  assert.match(read('LICENSING.md'), /CC BY 4\.0/);
+  assert.match(read('README.md'), /\[MIT\]\(LICENSE\)/);
+  assert.equal(JSON.parse(read('package.json')).license, 'MIT');
+});
