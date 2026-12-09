@@ -1,6 +1,6 @@
 # Project status
 
-Last updated: 2026-12-09 · Branch: `feat/ai-engineering-foundation` (local only, nothing pushed).
+Last updated: 2026-12-09 · Branch: `feat/ai-engineering-foundation` (pushed to origin; **not merged** to `main`). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` on 2026-12-09 (stars/forks/history preserved; old URL redirects).
 
 ## Completed
 - Phase 0 audit ([AUDIT.md](AUDIT.md)).
@@ -30,15 +30,13 @@ Remaining prompts (API design, backend, frontend, UI/UX, accessibility, SEO, per
 
 ## Known issues
 - Counts in README ("30 entries", "10 prompts", ...) are hand-maintained. A future task should generate them.
-- README badges point at the current repo name (`Book-For-Programmers`); update after the rename.
-- The local folder is still `~/awesome-ai-engineering`; harmless, rename if desired.
 - Public profile attribution (LinkedIn, GitHub profile) must be updated by the owner.
 - `data/resources.json` `lastVerified` covers site/repo reachability and GitHub-reported licence/archive status, not a deep review of each product's feature claims.
 - Cursor: docs and pricing links omitted because they redirect to another vendor's pages; needs human clarification.
 - `link-health.yml` uses `--md` which also checks example URLs in prose; may produce noise on first run.
 
 ## Unresolved decisions (owner)
-1. **Repository name.** Owner chose brand **Shiporix**, repo `shiporix-ai-engineering-toolkit`. Availability verified (see [DISCOVERABILITY.md](DISCOVERABILITY.md)); trademark/domain checks are the owner's to do. **GitHub rename awaiting explicit approval.**
+1. **Repository name.** Owner chose brand **Shiporix**, repo `shiporix-ai-engineering-toolkit`. Availability verified (see [DISCOVERABILITY.md](DISCOVERABILITY.md)); trademark/domain checks are the owner's to do. **Renamed 2026-12-09.**
 2. **Licence.** Proposal: MIT (code) + CC BY 4.0 (written content). A licence file has *not* been added.
 3. **Merge/push** of the foundation branch to `main`, and whether to open a PR first.
 4. **GitHub features:** Pages, Discussions, private vulnerability reporting (SECURITY.md assumes it).

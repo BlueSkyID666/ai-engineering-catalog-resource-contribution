@@ -2,10 +2,10 @@
 
 <img src="assets/banner.svg" alt="Shiporix: Open-Source AI Engineering Toolkit. From Vibe Coding to Production-Ready Software. Learn. Build. Ship." width="100%">
 
-[![Stars](https://img.shields.io/github/stars/rajucs/Book-For-Programmers?style=flat&color=2DD4BF&labelColor=0A1628)](https://github.com/rajucs/Book-For-Programmers)
-[![Forks](https://img.shields.io/github/forks/rajucs/Book-For-Programmers?style=flat&color=2DD4BF&labelColor=0A1628)](https://github.com/rajucs/Book-For-Programmers/forks)
-[![Last commit](https://img.shields.io/github/last-commit/rajucs/Book-For-Programmers?style=flat&color=2DD4BF&labelColor=0A1628)](https://github.com/rajucs/Book-For-Programmers/commits)
-[![CI](https://github.com/rajucs/Book-For-Programmers/actions/workflows/ci.yml/badge.svg)](https://github.com/rajucs/Book-For-Programmers/actions/workflows/ci.yml)
+[![Stars](https://img.shields.io/github/stars/rajucs/shiporix-ai-engineering-toolkit?style=flat&color=2DD4BF&labelColor=0A1628)](https://github.com/rajucs/shiporix-ai-engineering-toolkit)
+[![Forks](https://img.shields.io/github/forks/rajucs/shiporix-ai-engineering-toolkit?style=flat&color=2DD4BF&labelColor=0A1628)](https://github.com/rajucs/shiporix-ai-engineering-toolkit/forks)
+[![Last commit](https://img.shields.io/github/last-commit/rajucs/shiporix-ai-engineering-toolkit?style=flat&color=2DD4BF&labelColor=0A1628)](https://github.com/rajucs/shiporix-ai-engineering-toolkit/commits)
+[![CI](https://github.com/rajucs/shiporix-ai-engineering-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/rajucs/shiporix-ai-engineering-toolkit/actions/workflows/ci.yml)
 
 </div>
 

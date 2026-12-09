@@ -15,7 +15,7 @@ Philosophy: AI accelerates engineering; it does not remove the need for engineer
 ## Owner and repository
 
 - Founder/owner: **MD. Arman Hossain** (GitHub: `rajucs`). Use exactly this form of the name for attribution in the README, website footer/about page, package metadata and release notes. Attribution is one line, never a sales pitch. Community value comes first; do not turn the project into a personal advertisement.
-- Origin: `rajucs/Book-For-Programmers` (history preserved: 755 stars / 204 forks at audit on 2026-12-09). Proposed new name `shiporix-ai-engineering-toolkit` (brand and name verified unused on GitHub, npm, PyPI and six TLDs on 2026-12-09; not a trademark clearance). **The rename has not happened and needs explicit owner approval.**
+- Origin: formerly `rajucs/Book-For-Programmers`, now `rajucs/shiporix-ai-engineering-toolkit` (history preserved: 755 stars / 204 forks at audit on 2026-12-09). New name `shiporix-ai-engineering-toolkit` (brand and name verified unused on GitHub, npm, PyPI and six TLDs on 2026-12-09; not a trademark clearance).
 - Default branch `main`. Work on `feat/*` or `maintenance/*` branches. Never force-push, rewrite history, delete branches/releases, or recreate the repo.
 
 ## Non-negotiable rules

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://github.com/rajucs/Book-For-Programmers/data/resources.schema.json",
+  "$id": "https://github.com/rajucs/shiporix-ai-engineering-toolkit/data/resources.schema.json",
   "title": "Shiporix resources",
   "type": "object",
   "required": ["schemaVersion", "resources"],
