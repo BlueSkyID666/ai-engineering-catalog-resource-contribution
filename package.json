@@ -1,8 +1,8 @@
 {
-  "name": "awesome-ai-engineering",
+  "name": "shiporix-ai-engineering-toolkit",
   "version": "0.1.0",
   "private": true,
-  "description": "Tooling for the Awesome AI Engineering repository: data validation, README generation, link checks.",
+  "description": "Tooling for the Shiporix repository: data validation, README generation, link checks.",
   "type": "module",
   "engines": { "node": ">=20" },
   "scripts": {

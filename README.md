@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Awesome AI Engineering. From Vibe Coding to Production-Ready Software. Learn. Build. Ship." width="100%">
+<img src="assets/banner.svg" alt="Shiporix: Open-Source AI Engineering Toolkit. From Vibe Coding to Production-Ready Software. Learn. Build. Ship." width="100%">
 
 [![Stars](https://img.shields.io/github/stars/rajucs/Book-For-Programmers?style=flat&color=2DD4BF&labelColor=0A1628)](https://github.com/rajucs/Book-For-Programmers)
 [![Forks](https://img.shields.io/github/forks/rajucs/Book-For-Programmers?style=flat&color=2DD4BF&labelColor=0A1628)](https://github.com/rajucs/Book-For-Programmers/forks)
@@ -9,7 +9,9 @@
 
 </div>
 
-**A practical toolkit for building software with AI coding agents and getting it to production safely.** Not another list of links: verified tool data, reusable prompts, step-by-step workflows with human approval points, and copy-ready project templates.
+# Shiporix — Open-Source AI Engineering Toolkit
+
+**From vibe coding to production-ready software.** Shiporix helps you build with AI coding tools (Claude Code, OpenAI Codex, Cursor, Copilot and others) and then do the engineering that makes the result trustworthy. It is not another list of links: it combines verified AI coding tool data, reusable prompts, agentic development workflows with human approval points, `AGENTS.md` and `CLAUDE.md` templates, MCP configuration examples, and production-readiness checklists.
 
 > **Status: pre-release.** Phase 1 (foundation) is in progress. What exists today is listed honestly below; what is planned is in the [roadmap](ROADMAP.md). Prompts and workflows are labelled **Untested** until proven otherwise.
 
@@ -65,7 +67,7 @@ Next: learning paths, AI application engineering guides (RAG, tool calling, eval
 
 ## Project history
 
-This repository began in 2023 as *Book-For-Programmers*, a collection of programming books. Those files were removed because of copyright concerns, and the project is being rebuilt as a legitimate engineering toolkit that links only to official and freely, legally available material. The original commit history, stars and forks are preserved. Thank you to the contributors of the early pull requests.
+Shiporix was created and is maintained by **MD. Arman Hossain** ([@rajucs](https://github.com/rajucs)). This repository began in 2023 as *Book-For-Programmers*, a collection of programming books. Those files were removed because of copyright concerns, and the project is being rebuilt as a legitimate engineering toolkit that links only to official and freely, legally available material. The original commit history, stars and forks are preserved. Thank you to the contributors of the early pull requests.
 
 ## Licence and attribution
 

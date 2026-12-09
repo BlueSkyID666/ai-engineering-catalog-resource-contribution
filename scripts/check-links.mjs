@@ -48,9 +48,9 @@ async function probe(url) {
     try {
       const ctl = new AbortController();
       const t = setTimeout(() => ctl.abort(), TIMEOUT_MS);
-      let r = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'awesome-ai-engineering-link-check' } });
+      let r = await fetch(url, { method: 'HEAD', redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'shiporix-link-check' } });
       if (r.status === 405 || r.status === 403 || r.status === 400) {
-        r = await fetch(url, { method: 'GET', redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'awesome-ai-engineering-link-check' } });
+        r = await fetch(url, { method: 'GET', redirect: 'follow', signal: ctl.signal, headers: { 'user-agent': 'shiporix-link-check' } });
       }
       clearTimeout(t);
       last = { url, status: r.status, final: r.url };

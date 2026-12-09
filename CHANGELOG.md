@@ -12,6 +12,7 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 - Prompt library, workflows and templates (see ROADMAP for counts and what is still pending).
 - Community files, issue forms, PR template and CI workflow.
 - Repository banner (`assets/banner.svg`) and new README.
+- Brand decision: **Shiporix — Open-Source AI Engineering Toolkit**; `data/repo-metadata.json` (description and topics, validated by tests) and `docs/DISCOVERABILITY.md`.
 
 ### Changed
 - Repository direction: from a (removed) book collection to an AI engineering toolkit. History preserved.

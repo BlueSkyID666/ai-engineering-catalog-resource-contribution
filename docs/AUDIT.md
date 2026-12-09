@@ -27,7 +27,7 @@ Date: 2026-12-09. All numbers come from the GitHub API at that time; nothing is 
 
 ## Name check
 
-- `rajucs/awesome-ai-engineering`: **available** (API returned 404 on 2026-12-09).
+- `rajucs/awesome-ai-engineering`: available (404 on 2026-12-09), but see the collision below. **Superseded:** the owner chose the brand Shiporix; see [DISCOVERABILITY.md](DISCOVERABILITY.md).
 - ⚠ **Name collision in search:** `dipakkr/awesome-ai-engineering` (about 22.7k stars, MIT, active) uses the same name, and `boxabirds/`, `dave-nachman/` variants exist. GitHub allows it, but search results and conversation will confuse the two. Options: keep the name and differentiate in the description; or choose a more distinctive name (for example one that carries "production" or "ship"). **Owner decision.** See STATUS.
 
 ## Competitive scan (light; stars at 2026-12-09)

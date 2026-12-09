@@ -58,6 +58,6 @@ test('no credential-shaped strings are committed', () => {
 test('JSON templates and SVG banner are well-formed', () => {
   JSON.parse(read('templates/mcp.example.json'));
   const svg = read('assets/banner.svg');
-  assert.match(svg, /<title[^>]*>.*Awesome AI Engineering/s);
+  assert.match(svg, /<title[^>]*>.*Shiporix/s);
   assert.match(svg, /<desc/);
 });

@@ -30,16 +30,18 @@ Remaining prompts (API design, backend, frontend, UI/UX, accessibility, SEO, per
 
 ## Known issues
 - Counts in README ("30 entries", "10 prompts", ...) are hand-maintained. A future task should generate them.
-- README badges point at the current repo name; update after any rename.
+- README badges point at the current repo name (`Book-For-Programmers`); update after the rename.
+- The local folder is still `~/awesome-ai-engineering`; harmless, rename if desired.
+- Public profile attribution (LinkedIn, GitHub profile) must be updated by the owner.
 - `data/resources.json` `lastVerified` covers site/repo reachability and GitHub-reported licence/archive status, not a deep review of each product's feature claims.
 - Cursor: docs and pricing links omitted because they redirect to another vendor's pages; needs human clarification.
 - `link-health.yml` uses `--md` which also checks example URLs in prose; may produce noise on first run.
 
 ## Unresolved decisions (owner)
-1. **Repository name.** `awesome-ai-engineering` is free under `rajucs` but collides with a well-known repo (`dipakkr/awesome-ai-engineering`, ~22.7k stars). Keep, or pick a more distinctive name?
+1. **Repository name.** Owner chose brand **Shiporix**, repo `shiporix-ai-engineering-toolkit`. Availability verified (see [DISCOVERABILITY.md](DISCOVERABILITY.md)); trademark/domain checks are the owner's to do. **GitHub rename awaiting explicit approval.**
 2. **Licence.** Proposal: MIT (code) + CC BY 4.0 (written content). A licence file has *not* been added.
 3. **Merge/push** of the foundation branch to `main`, and whether to open a PR first.
 4. **GitHub features:** Pages, Discussions, private vulnerability reporting (SECURITY.md assumes it).
-5. **Description and topics:** proposed text in the task brief; not applied. Topic validity and limits must be checked against GitHub docs first.
+5. **Description and topics:** drafted in `data/repo-metadata.json`; limits for topics verified against GitHub docs; **not applied**.
 6. **Issue #5** ("Where are the books?"): suggested reply once relaunched: *"The book collection was removed because of copyright concerns. This repository is being rebuilt as an AI engineering toolkit that links only to official and legally free resources. See the README."*
 7. **Maintainer contact** for the Code of Conduct and Security policy beyond GitHub's own tools.

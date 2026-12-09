@@ -1,0 +1,18 @@
+{
+  "brand": "Shiporix",
+  "projectTitle": "Shiporix — Open-Source AI Engineering Toolkit",
+  "proposedRepositoryName": "shiporix-ai-engineering-toolkit",
+  "currentRepositoryName": "Book-For-Programmers",
+  "founder": "MD. Arman Hossain",
+  "tagline": "From Vibe Coding to Production-Ready Software.",
+  "brandLine": "Learn. Build. Ship.",
+  "description": "Shiporix: an open-source AI engineering toolkit with verified AI coding tool data, reusable prompts, agentic workflows, AGENTS.md and CLAUDE.md templates, MCP config examples, and production-readiness checklists.",
+  "topics": [
+    "ai-engineering", "agentic-engineering", "ai-assisted-development", "ai-coding-tools",
+    "vibe-coding", "claude-code", "openai-codex", "agents-md", "mcp", "prompt-engineering",
+    "developer-tools", "software-engineering", "production-readiness", "developer-resources",
+    "workflows", "templates"
+  ],
+  "topicsWhenContentExists": ["rag", "llm", "context-engineering", "learning-roadmap", "ai-agents"],
+  "appliedOnGitHub": false
+}

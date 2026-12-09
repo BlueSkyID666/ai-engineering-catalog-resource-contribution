@@ -4,7 +4,7 @@ Status key: ✅ done · 🟡 partial · ⬜ not started. Detail and validation r
 
 ## Phase 0: Audit and planning ✅
 - ✅ Inspect repository, licence, permissions, branches, issues, history ([docs/AUDIT.md](docs/AUDIT.md))
-- ✅ Name availability check (`awesome-ai-engineering` free under `rajucs`)
+- ✅ Name and brand availability check (Shiporix; see [docs/DISCOVERABILITY.md](docs/DISCOVERABILITY.md))
 - ✅ Verify official tool status and links
 - ✅ Permanent project instructions ([AGENTS.md](AGENTS.md))
 - 🟡 Competitive research: only lightly done; see AUDIT "Open items"

@@ -1,8 +1,10 @@
-# AGENTS.md: Awesome AI Engineering
+# AGENTS.md: Shiporix
 
 Permanent project memory. Read this first, then [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md) and [docs/STATUS.md](docs/STATUS.md). A future session should be able to continue the project without the owner re-explaining it.
 
 ## Mission
+
+Brand: **Shiporix**. Full title: *Shiporix — Open-Source AI Engineering Toolkit*. Proposed repository name: `shiporix-ai-engineering-toolkit` (the brand is distinctive; the long name carries search intent). Metadata source of truth: [data/repo-metadata.json](data/repo-metadata.json).
 
 Help developers, students, startups and teams learn, build, validate and ship reliable software using AI-assisted and agentic engineering workflows. Tagline: *From Vibe Coding to Production-Ready Software.* Brand line: *Learn. Build. Ship.*
 
@@ -12,8 +14,8 @@ Philosophy: AI accelerates engineering; it does not remove the need for engineer
 
 ## Owner and repository
 
-- Owner: MD. Arman Hossain (GitHub: `rajucs`). Community value comes first; do not turn the project into a personal advertisement.
-- Origin: `rajucs/Book-For-Programmers` (history preserved: 755 stars / 204 forks at audit on 2026-12-09). Proposed new name `awesome-ai-engineering` (verified free under the owner on 2026-12-09). **The rename has not happened and needs explicit owner approval.**
+- Founder/owner: **MD. Arman Hossain** (GitHub: `rajucs`). Use exactly this form of the name for attribution in the README, website footer/about page, package metadata and release notes. Attribution is one line, never a sales pitch. Community value comes first; do not turn the project into a personal advertisement.
+- Origin: `rajucs/Book-For-Programmers` (history preserved: 755 stars / 204 forks at audit on 2026-12-09). Proposed new name `shiporix-ai-engineering-toolkit` (brand and name verified unused on GitHub, npm, PyPI and six TLDs on 2026-12-09; not a trademark clearance). **The rename has not happened and needs explicit owner approval.**
 - Default branch `main`. Work on `feat/*` or `maintenance/*` branches. Never force-push, rewrite history, delete branches/releases, or recreate the repo.
 
 ## Non-negotiable rules
