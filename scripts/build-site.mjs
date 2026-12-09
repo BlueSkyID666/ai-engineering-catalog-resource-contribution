@@ -134,7 +134,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : ''}
 <meta name="theme-color" content="#0A1628">
 <link rel="icon" href="${r}assets/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${r}assets/site.css">
-<script>try{var t=localStorage.getItem('shiporix:theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
+<script>try{var t=localStorage.getItem('shiporix:theme')||'light';document.documentElement.dataset.theme=t}catch(e){}document.documentElement.classList.add('js')</script>
 ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
 </head>
 <body data-root="${r}">
@@ -200,6 +200,7 @@ ${fill(body, depth)}
   <label class="check"><input id="f-free" type="checkbox"> Free to use or read</label>
   <label class="check"><input id="f-fav" type="checkbox"> Favorites only</label>
   <button type="reset" class="btn ghost" id="f-reset">Reset</button>
+  <span class="favtools" hidden><button type="button" class="btn ghost" id="fav-export">Export favorites</button> <label class="btn ghost" for="fav-import">Import favorites</label><input id="fav-import" type="file" accept="application/json" class="sr-only"> <span class="muted small">Favorites are saved in this browser only. Export them to move to another device.</span></span>
 </form>
 <p id="count" class="muted" role="status" aria-live="polite">Showing ${items.length} of ${items.length}</p>
 <div id="dir" data-total="${items.length}">${groups}</div>
