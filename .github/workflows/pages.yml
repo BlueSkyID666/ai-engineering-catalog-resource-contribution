@@ -1,8 +1,9 @@
 # Deploys the static site (scripts/build-site.mjs -> dist/) to GitHub Pages.
-# Manual only (workflow_dispatch) until the owner enables Pages in Settings -> Pages -> Source: "GitHub Actions".
-# After that, add `push: { branches: [main] }` under `on:` to deploy on every merge to main.
+# Pages source is "GitHub Actions" (Settings -> Pages). Deploys on every push to main (after CI-equivalent checks) and on demand.
 name: Deploy site
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
