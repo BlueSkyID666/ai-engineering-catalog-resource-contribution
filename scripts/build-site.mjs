@@ -24,6 +24,18 @@ const CAT = {
 };
 const TOOL_ORDER = ['terminal-agent', 'ai-ide', 'open-source-assistant', 'local-model', 'mcp', 'agent-framework', 'browser-automation', 'testing-eval', 'security', 'standards'];
 const LEARN_ORDER = ['ai-apps', 'security', 'git', 'fundamentals', 'architecture', 'devops', 'accessibility', 'web-performance', 'standards'];
+const ICONS = {
+  tools: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+  prompts: '<path d="M4 5h16v11H9l-5 4z"/>',
+  apps: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  workflows: '<circle cx="5" cy="6" r="2"/><circle cx="19" cy="12" r="2"/><circle cx="5" cy="18" r="2"/><path d="M7 6h6a4 4 0 0 1 4 4M7 18h6a4 4 0 0 0 4-4"/>',
+  templates: '<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>',
+  paths: '<path d="M4 20c6 0 4-8 8-8s2-8 8-8"/><circle cx="4" cy="20" r="1.5"/><circle cx="20" cy="4" r="1.5"/>',
+  examples: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/>',
+  resources: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5"/>',
+};
+const icon = (k) => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" focusable="false">${ICONS[k]}</svg></span>`;
+const ICON_KEY = { prompts: 'prompts', workflows: 'workflows', 'ai-applications': 'apps', 'learning-paths': 'paths' };
 const COST = { 'free-software': 'Free software', 'free-to-read': 'Free to read', 'see-vendor': 'See vendor' };
 const DOC_TEMPLATES = new Set(['mcp-config.md']); // guides rendered as documents; every other template is shown raw to copy
 
@@ -112,6 +124,7 @@ export function buildSite({ out = join(ROOT, 'dist'), siteUrl = DEFAULT_URL } = 
     const r = root(depth) || './';
     const full = path === '' ? meta.projectTitle : `${title} | Shiporix`;
     const url = siteUrl + path;
+    const quick = `<div role="group" aria-label="Browse">${NAV.map(([p, label]) => `<a role="option" id="qo-${p.replace(/\W/g, '')}" href="${r}${p}"><span class="o-main"><strong>${label}</strong></span></a>`).join('')}</div>`;
     const nav = NAV.map(([p, label]) => `<li><a href="${r}${p}"${path.startsWith(p) ? ' aria-current="page"' : ''}>${label}</a></li>`).join('');
     const html = `<!doctype html>
 <html lang="en">
@@ -145,12 +158,23 @@ ${jsonld ? `<script type="application/ld+json">${jsonld}</script>` : ''}
     <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><span aria-hidden="true">☰</span></button>
     <nav id="nav" aria-label="Main"><ul>${nav}</ul></nav>
     <div class="tools">
-      <div class="search"><label class="sr-only" for="q">Search the site</label><input id="q" type="search" placeholder="Search…" autocomplete="off" aria-controls="results" disabled><div id="results" class="results" role="region" aria-label="Search results" aria-live="polite" hidden></div></div>
+      <button class="search-btn" type="button" aria-haspopup="dialog" aria-controls="palette"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sb-text">Search</span><kbd class="sb-kbd" aria-hidden="true">⌘K</kbd></button>
       <button class="icon-btn theme-btn" type="button" aria-pressed="false" aria-label="Dark theme"><span aria-hidden="true">◐</span></button>
       <a class="gh" href="${REPO}" rel="noopener">GitHub</a>
     </div>
   </div>
 </header>
+<div id="palette" class="palette" hidden>
+  <div class="pal-backdrop" data-close></div>
+  <div class="pal-box" role="dialog" aria-modal="true" aria-label="Search Shiporix">
+    <div class="pal-top"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <label class="sr-only" for="q">Search tools, prompts, workflows and guides</label>
+      <input id="q" type="search" role="combobox" aria-expanded="true" aria-controls="results" aria-autocomplete="list" placeholder="Search tools, prompts, workflows, guides…" autocomplete="off" disabled>
+      <button class="pal-close" type="button" data-close aria-label="Close search">Esc</button></div>
+    <div id="results" class="pal-results" role="listbox" aria-label="Results">${quick}</div>
+    <p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> to move</span><span><kbd>↵</kbd> to open</span><span><kbd>Esc</kbd> to close</span><span id="pal-status" class="sr-only" role="status" aria-live="polite"></span></p>
+  </div>
+</div>
 <main id="main" class="wrap">
 ${fill(body, depth)}
 </main>
@@ -192,7 +216,8 @@ ${fill(body, depth)}
     const groups = cats.map((c) => `<section class="group" data-group="${c}" aria-labelledby="g-${c}"><h2 id="g-${c}">${CAT[c]}</h2><div class="grid">${items.filter((r) => r.category === c).sort((a, b) => a.name.localeCompare(b.name)).map(card).join('')}</div></section>`).join('\n');
     const opts = cats.map((c) => `<option value="${c}">${CAT[c]}</option>`).join('');
     const hasOss = items.some((r) => r.openSource === true);
-    return `<form class="filters" role="search" aria-label="Filter ${id}" onsubmit="return false">
+    const jump = `<nav class="jump" aria-label="Jump to category">${cats.map((c) => `<a href="#g-${c}">${CAT[c]}</a>`).join('')}</nav>`;
+    return `${jump}<form class="filters" role="search" aria-label="Filter ${id}" onsubmit="return false">
   <div class="field"><label for="f-q">Search</label><input id="f-q" type="search" placeholder="Name, topic…"></div>
   <div class="field"><label for="f-cat">Category</label><select id="f-cat"><option value="">All</option>${opts}</select></div>
   <div class="field"><label for="f-lvl">Level</label><select id="f-lvl"><option value="">All</option><option>beginner</option><option>intermediate</option><option>advanced</option></select></div>
@@ -200,9 +225,8 @@ ${fill(body, depth)}
   <label class="check"><input id="f-free" type="checkbox"> Free to use or read</label>
   <label class="check"><input id="f-fav" type="checkbox"> Favorites only</label>
   <button type="reset" class="btn ghost" id="f-reset">Reset</button>
-  <span class="favtools" hidden><button type="button" class="btn ghost" id="fav-export">Export favorites</button> <label class="btn ghost" for="fav-import">Import favorites</label><input id="fav-import" type="file" accept="application/json" class="sr-only"> <span class="muted small">Favorites are saved in this browser only. Export them to move to another device.</span></span>
 </form>
-<p id="count" class="muted" role="status" aria-live="polite">Showing ${items.length} of ${items.length}</p>
+<div class="countrow"><p id="count" class="muted" role="status" aria-live="polite">Showing ${items.length} of ${items.length}</p><p class="favtools" hidden><button type="button" class="btn ghost sm" id="fav-export">Export favorites</button> <label class="btn ghost sm" for="fav-import">Import favorites</label><input id="fav-import" type="file" accept="application/json" class="sr-only"> <span class="muted small">Favorites are saved in this browser only. Export them to move to another device.</span></p></div>
 <div id="dir" data-total="${items.length}">${groups}</div>
 <p id="empty" class="empty" hidden>Nothing matches these filters.</p>`;
   }
@@ -211,21 +235,31 @@ ${fill(body, depth)}
   const counts = { tools: data.filter((r) => r.type !== 'learning').length, learning: data.filter((r) => r.type === 'learning').length, prompts: S.prompts.files.length, workflows: S.workflows.files.length, templates: tplFiles.filter((f) => f !== 'mcp-config.md').length, paths: S.paths.files.length, apps: S.apps.files.length, examples: exIdx.t.rows.length };
   const flagged = data.filter((r) => r.status !== 'active');
   const tiles = [
-    ['tools/', 'AI tools directory', `${counts.tools} verified, dated entries: coding agents, local models, MCP, frameworks, security.`],
-    ['prompts/', 'Prompt library', `${counts.prompts} original prompts that demand evidence and validation.`],
-    ['ai-applications/', 'Building AI applications', `${counts.apps} guides for software that uses models: structured output, tools, prompt injection, evaluation.`],
-    ['workflows/', 'Agentic workflows', `${counts.workflows} step-by-step processes with approval checkpoints and rollback.`],
-    ['templates/', 'Templates', `${counts.templates} copy-ready files: AGENTS.md, CLAUDE.md, MCP config, checklists.`],
-    ['learning-paths/', 'Learning paths', `${counts.paths} honestly paced paths with exercises and completion criteria.`],
-    ['examples/', 'Runnable examples', `${counts.examples} small example with tests and a status line saying what was verified.`],
-  ].map(([p, t, d]) => `<a class="tile" href="__ROOT__${p}"><h3>${t}</h3><p>${d}</p><span class="muted">Open →</span></a>`).join('');
+    ['tools/', 'tools', 'AI tools directory', `${counts.tools} verified, dated entries: coding agents, local models, MCP, frameworks, security.`],
+    ['prompts/', 'prompts', 'Prompt library', `${counts.prompts} original prompts that demand evidence and validation.`],
+    ['ai-applications/', 'apps', 'Building AI applications', `${counts.apps} guides for software that uses models: structured output, tools, prompt injection, evaluation.`],
+    ['workflows/', 'workflows', 'Agentic workflows', `${counts.workflows} step-by-step processes with approval checkpoints and rollback.`],
+    ['templates/', 'templates', 'Templates', `${counts.templates} copy-ready files: AGENTS.md, CLAUDE.md, MCP config, checklists.`],
+    ['learning-paths/', 'paths', 'Learning paths', `${counts.paths} honestly paced paths with exercises and completion criteria.`],
+    ['examples/', 'examples', 'Runnable examples', `${counts.examples} small example with tests and a status line saying what was verified.`],
+    ['resources/', 'resources', 'Learning resources', `${counts.learning} official docs and free, reputable references.`],
+  ].map(([p, ic, t, d]) => `<a class="tile" href="__ROOT__${p}">${icon(ic)}<h3>${t}</h3><p>${d}</p><span class="more">Open <span aria-hidden="true">→</span></span></a>`).join('');
+  const start = [
+    ['tools/', 'tools', 'I want to find a tool', 'Compare coding agents, local models and MCP tools by licence and status.'],
+    ['prompts/', 'prompts', 'I want a prompt to copy', 'Original prompts for debugging, review, security and architecture.'],
+    ['ai-applications/', 'apps', 'I am building an AI feature', 'Structured outputs, tool calling, prompt injection and evaluation.'],
+    ['learning-paths/', 'paths', 'I want to learn step by step', 'Paced paths from beginner to production, with exercises.'],
+  ].map(([p, ic, t, d]) => `<li><a class="start" href="__ROOT__${p}">${icon(ic)}<span><strong>${t}</strong><span class="muted">${d}</span></span></a></li>`).join('');
+  const stats = [[counts.tools, 'verified tools'], [counts.prompts, 'prompts'], [counts.workflows, 'workflows'], [counts.apps, 'AI app guides'], [counts.templates, 'templates'], [counts.learning, 'learning resources']].map(([n, l]) => `<li><strong>${n}</strong><span>${l}</span></li>`).join('');
   const hero = `<section class="hero">
   <p class="eyebrow">${esc(meta.projectTitle)}</p>
   <h1>From vibe coding to production-ready software.</h1>
   <p class="lead">Build with AI coding tools, then do the engineering that makes the result trustworthy: verified tool data, original prompts, agentic workflows with human approval points, templates and learning paths. Free, open source, no sign-up.</p>
+  <button class="hero-search search-btn" type="button" aria-haspopup="dialog" aria-controls="palette"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><span class="sb-text">Search tools, prompts, workflows, guides…</span><kbd class="sb-kbd" aria-hidden="true">⌘K</kbd></button>
   <p class="cta"><a class="btn" href="__ROOT__tools/">Browse AI tools</a><a class="btn ghost" href="__ROOT__workflows/idea-to-mvp/">Start with Idea to MVP</a></p>
-  <ol class="pipeline" aria-label="From prototype to shipped"><li>prototype</li><li>tested</li><li>reviewed</li><li>shipped</li></ol>
 </section>
+<ul class="stats" aria-label="What is inside">${stats}</ul>
+<section aria-labelledby="where"><h2 id="where">Where do you want to start?</h2><ul class="starts">${start}</ul></section>
 <section aria-labelledby="start"><h2 id="start">Everything in one place</h2><div class="grid tiles">${tiles}</div></section>
 <section aria-labelledby="fresh"><h2 id="fresh">Why dates and caveats matter</h2>
 <p>AI tooling changes weekly. These entries changed status or availability, and each carries the details and a verification date:</p>
@@ -238,7 +272,7 @@ ${fill(body, depth)}
   page({ path: '', title: 'Shiporix', description: meta.description, body: hero, depth: 0, jsonld: JSON.stringify({ '@context': 'https://schema.org', '@type': 'WebSite', name: 'Shiporix', alternateName: meta.projectTitle, url: siteUrl, description: meta.description, creator: { '@type': 'Person', name: meta.founder }, license: 'https://creativecommons.org/licenses/by/4.0/' }) });
 
   // --- directories ---
-  const dirIntro = (t, p, more = '') => `<h1>${t}</h1><p class="lead">${p}</p>${more}`;
+  const dirIntro = (t, p, more = '') => `<p class="eyebrow">Directory</p><h1>${t}</h1><p class="lead">${p}</p>${more}`;
   page({ path: 'tools/', title: 'AI Coding Tools Directory', description: `Verified directory of ${counts.tools} AI coding agents, local models, MCP tools, agent frameworks and security tools, with licence, status and last-verified dates.`, depth: 1,
     body: dirIntro('AI tools directory', 'Coding agents, local models, MCP, agent frameworks, browser automation, testing and security tools. Each entry was checked against its official site or repository on the date shown. Anything we could not verify says so.', '<p class="note">Read the caveats on each card: tools change status quickly. "Free software" means an open-source licence; model or API usage can still cost money. We never quote prices.</p>') + directory({ types: ['tool', 'spec'], order: TOOL_ORDER, id: 'tools' }) });
   page({ path: 'resources/', title: 'Learning Resources for AI and Software Engineering', description: `${counts.learning} official docs and free, reputable resources for AI application engineering, security, Git, DevOps, accessibility and web performance.`, depth: 1,
@@ -249,20 +283,26 @@ ${fill(body, depth)}
   // --- markdown sections (index + detail pages) ---
   function mdSection(key, dir, label, indexTitle, indexDesc, cellsToDesc) {
     const sec = S[key]; const cards = [];
-    for (const f of sec.files) {
+    const order = sec.files.map((f) => ({ slug: slugify(f.replace(/\.md$/, '')), title: firstH1(read(`${dir}/${f}`), f) }));
+    for (const [i, f] of sec.files.entries()) {
       const src = `${dir}/${f}`; const md = read(src); const slug = slugify(f.replace(/\.md$/, ''));
       const row = sec.byFile.get(f); const title = firstH1(md, slug);
       const desc = row ? cellsToDesc(row) : title;
       const status = (md.match(/Status: \*\*([A-Za-z]+)\*\*/) || [])[1];
-      cards.push(`<a class="tile" href="__ROOT__${dir}/${slug}/"><h2>${esc(title)}</h2><p>${esc(desc)}</p>${status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${status}</span>` : ''}</a>`);
+      cards.push(`<a class="tile" href="__ROOT__${dir}/${slug}/">${icon(ICON_KEY[dir])}<h2>${esc(title)}</h2><p>${esc(desc)}</p>${status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${status}</span>` : ''}</a>`);
+      const html = makeMarkdown(src, links).parse(stripFirstH1(md));
+      const heads = [...html.matchAll(/<h2 id="([^"]+)">(.*?)<\/h2>/g)].map((m) => [m[1], m[2].replace(/<[^>]+>/g, '')]);
+      const toc = heads.length >= 3 ? `<nav class="toc" aria-label="On this page"><p class="toc-h">On this page</p><ol>${heads.map(([id, t]) => `<li><a href="#${id}">${t}</a></li>`).join('')}</ol></nav>` : '';
+      const mins = Math.max(1, Math.round(md.split(/\s+/).length / 200));
+      const prev = order[i - 1], next = order[i + 1];
+      const pager = prev || next ? `<nav class="pager" aria-label="More in ${esc(label)}">${prev ? `<a class="pg prev" href="__ROOT__${dir}/${prev.slug}/"><span class="muted small">Previous</span><strong>${esc(prev.title)}</strong></a>` : '<span></span>'}${next ? `<a class="pg next" href="__ROOT__${dir}/${next.slug}/"><span class="muted small">Next</span><strong>${esc(next.title)}</strong></a>` : '<span></span>'}</nav>` : '';
       const body = `<nav class="crumbs" aria-label="Breadcrumb"><a href="__ROOT__${dir}/">${label}</a> <span aria-hidden="true">/</span> <span>${esc(title)}</span></nav>
-<article class="doc"><h1>${esc(title)}</h1>${makeMarkdown(src, links).parse(stripFirstH1(md))}</article>
-<p><a href="${REPO}/blob/main/${src}" rel="noopener">View or edit this page on GitHub</a></p>`;
+<div class="doc-layout"><div><article class="doc"><h1>${esc(title)}</h1><p class="meta">${status ? `<span class="badge ${status === 'Verified' ? 'ok' : ''}">${status}</span> ` : ''}<span class="muted">${mins} min read</span> <span class="muted" aria-hidden="true">·</span> <a href="${REPO}/blob/main/${src}" rel="noopener">Edit on GitHub</a></p>${html}</article>${pager}</div>${toc}</div>`;
       page({ path: `${dir}/${slug}/`, title, description: (md.match(/## (?:Objective|Purpose|Why it matters)\n+([^\n]+)/) || [, desc])[1].slice(0, 200), body, depth: 2 });
       search.push({ t: title, s: desc, u: `${dir}/${slug}/`, k: label });
     }
     const intro = makeMarkdown(`${dir}/README.md`, links).parse(stripFirstH1(sec.t.intro)); const outro = makeMarkdown(`${dir}/README.md`, links).parse(sec.t.outro);
-    page({ path: `${dir}/`, title: indexTitle, description: indexDesc, depth: 1, body: `<h1>${indexTitle}</h1><div class="doc">${intro}</div><div class="grid tiles">${cards.join('')}</div><div class="doc">${outro}</div>` });
+    page({ path: `${dir}/`, title: indexTitle, description: indexDesc, depth: 1, body: `<p class="eyebrow">${label}</p><h1>${indexTitle}</h1><div class="doc">${intro}</div><div class="grid tiles">${cards.join('')}</div><div class="doc">${outro}</div>` });
   }
   mdSection('prompts', 'prompts', 'Prompts', 'Developer Prompt Library', `${counts.prompts} original prompts for requirements, architecture, debugging, code review, security and more. Each with inputs, constraints, validation and safety.`, (r) => `${plain(r[1])}: ${plain(r[2])}`);
   mdSection('workflows', 'workflows', 'Workflows', 'Agentic Development Workflows', `${counts.workflows} step-by-step AI-assisted engineering workflows with human approval checkpoints, failure modes and rollback.`, (r) => plain(r[1]));
@@ -282,17 +322,17 @@ ${fill(body, depth)}
       ? `${crumbs}<article class="doc"><h1>${esc(title)}</h1>${makeMarkdown(src, links).parse(stripFirstH1(raw))}</article><p><a class="btn ghost" href="__ROOT__downloads/${esc(f)}" download>Download ${esc(f)}</a></p>`
       : `${crumbs}<h1>${esc(title)}</h1><p class="lead">${esc(desc)}</p><p class="note">Replace every <code>{{PLACEHOLDER}}</code> and fake value. Never commit real credentials.</p><p class="cta"><a class="btn ghost" href="__ROOT__downloads/${esc(f)}" download>Download ${esc(f)}</a></p><pre class="raw" data-lang="${lang}"><code>${esc(raw)}</code></pre>`;
     page({ path: `templates/${slug}/`, title: isDoc ? title : `${title} Template`, description: (isDoc ? desc : `${desc}. Copy-ready template from the Shiporix toolkit, MIT licensed.`).slice(0, 200), body, depth: 2 });
-    if (!isDoc) tcards.push(`<a class="tile" href="__ROOT__templates/${slug}/"><h2>${esc(title)}</h2><p>${esc(desc)}</p><span class="muted">${esc(f)}</span></a>`);
+    if (!isDoc) tcards.push(`<a class="tile" href="__ROOT__templates/${slug}/">${icon('templates')}<h2>${esc(title)}</h2><p>${esc(desc)}</p><span class="muted">${esc(f)}</span></a>`);
     search.push({ t: title, s: desc, u: `templates/${slug}/`, k: 'Template' });
   }
   const mcpGuide = `<p>See also the <a href="__ROOT__templates/mcp-config-md/">MCP configuration guide</a>.</p>`;
   page({ path: 'templates/', title: 'AI Coding Templates: AGENTS.md, CLAUDE.md, MCP and Checklists', description: `Copy-ready templates: AGENTS.md, CLAUDE.md, MCP configuration, env example, PRD, ADR, pull request and production-readiness checklists.`, depth: 1,
-    body: `<h1>Templates</h1><div class="doc">${makeMarkdown('templates/README.md', links).parse(stripFirstH1(tplIdx.intro))}</div><div class="grid tiles">${tcards.join('')}</div>${mcpGuide}<div class="doc">${makeMarkdown('templates/README.md', links).parse(tplIdx.outro)}</div>` });
+    body: `<p class="eyebrow">Library</p><h1>Templates</h1><div class="doc">${makeMarkdown('templates/README.md', links).parse(stripFirstH1(tplIdx.intro))}</div><div class="grid tiles">${tcards.join('')}</div>${mcpGuide}<div class="doc">${makeMarkdown('templates/README.md', links).parse(tplIdx.outro)}</div>` });
 
   // --- examples (index only; code and READMEs live on GitHub) ---
-  const ex = exIdx.t.rows.map((r) => { const l = mdLink(r[0]); return `<a class="tile" href="${REPO}/tree/main/examples/${esc(posix.dirname(l.href))}" rel="noopener"><h2>${esc(l.text)}</h2><p>${esc(plain(r[1]))}</p><span class="badge">${esc(plain(r[3]))}</span></a>`; }).join('');
+  const ex = exIdx.t.rows.map((r) => { const l = mdLink(r[0]); return `<a class="tile" href="${REPO}/tree/main/examples/${esc(posix.dirname(l.href))}" rel="noopener">${icon('examples')}<h2>${esc(l.text)}</h2><p>${esc(plain(r[1]))}</p><span class="badge">${esc(plain(r[3]))}</span></a>`; }).join('');
   page({ path: 'examples/', title: 'Runnable AI Engineering Examples', description: 'Small, independently runnable AI engineering examples with tests, environment examples and an explicit status of what was verified.', depth: 1,
-    body: `<h1>Examples</h1><div class="doc">${makeMarkdown('examples/README.md', links).parse(stripFirstH1(exIdx.t.intro))}</div><div class="grid tiles">${ex}</div><div class="doc">${makeMarkdown('examples/README.md', links).parse(exIdx.t.outro)}</div>` });
+    body: `<p class="eyebrow">Runnable</p><h1>Examples</h1><div class="doc">${makeMarkdown('examples/README.md', links).parse(stripFirstH1(exIdx.t.intro))}</div><div class="grid tiles">${ex}</div><div class="doc">${makeMarkdown('examples/README.md', links).parse(exIdx.t.outro)}</div>` });
 
   // --- 404, assets, robots, sitemap, search index ---
   page({ path: '404.html', title: 'Page not found', description: 'This page does not exist on the Shiporix site. Use the navigation to find the tools, prompts, workflows or templates.', depth: 0, noindex: true, body: `<h1>Page not found</h1><p class="lead">That page does not exist. Try the <a href="./">home page</a> or the <a href="tools/">tools directory</a>.</p>` });
