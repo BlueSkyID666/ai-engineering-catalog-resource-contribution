@@ -1,0 +1,17 @@
+# Changelog
+
+All notable changes. Format based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Unreleased until the owner approves a release.
+
+## [Unreleased]
+
+### Added
+- Project memory: `AGENTS.md`, `ROADMAP.md`, `docs/STATUS.md`, `docs/AUDIT.md`.
+- Structured data layer: `data/resources.json` (45 entries verified 2026-12-09) with JSON Schema.
+- Validation tooling: schema, duplicate and quality checks; link checker with retries and off-site-redirect warnings; generated directory pages; unit tests.
+- AI tools directory (`tools/`) and learning resources (`resources/`), generated from the data.
+- Prompt library, workflows and templates (see ROADMAP for counts and what is still pending).
+- Community files, issue forms, PR template and CI workflow.
+- Repository banner (`assets/banner.svg`) and new README.
+
+### Changed
+- Repository direction: from a (removed) book collection to an AI engineering toolkit. History preserved.

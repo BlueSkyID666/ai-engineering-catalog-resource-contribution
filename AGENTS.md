@@ -1,0 +1,76 @@
+# AGENTS.md: Awesome AI Engineering
+
+Permanent project memory. Read this first, then [ROADMAP.md](ROADMAP.md), [CHANGELOG.md](CHANGELOG.md) and [docs/STATUS.md](docs/STATUS.md). A future session should be able to continue the project without the owner re-explaining it.
+
+## Mission
+
+Help developers, students, startups and teams learn, build, validate and ship reliable software using AI-assisted and agentic engineering workflows. Tagline: *From Vibe Coding to Production-Ready Software.* Brand line: *Learn. Build. Ship.*
+
+The differentiator is **the path from AI-generated prototype to reliable, secure, maintainable production software**. This is a toolkit (resources, prompts, workflows, templates, tested examples), not another list of links.
+
+Philosophy: AI accelerates engineering; it does not remove the need for engineering knowledge.
+
+## Owner and repository
+
+- Owner: MD. Arman Hossain (GitHub: `rajucs`). Community value comes first; do not turn the project into a personal advertisement.
+- Origin: `rajucs/Book-For-Programmers` (history preserved: 755 stars / 204 forks at audit on 2026-12-09). Proposed new name `awesome-ai-engineering` (verified free under the owner on 2026-12-09). **The rename has not happened and needs explicit owner approval.**
+- Default branch `main`. Work on `feat/*` or `maintenance/*` branches. Never force-push, rewrite history, delete branches/releases, or recreate the repo.
+
+## Non-negotiable rules
+
+1. No copyrighted books or PDFs, leaked prompts, proprietary code, secrets or private data. The repo's original book collection was removed for copyright reasons; never reintroduce it.
+2. Never fabricate stars, forks, contributors, statistics, test results, or "verified" claims. Never use artificial engagement.
+3. A link or fact is "verified" only after it was actually checked against the official source (see *Verification*). Otherwise mark it *Not verified* or leave it out.
+4. Never guess pricing, licensing, platforms or capabilities. Link to the vendor's pricing page instead of quoting a price.
+5. Distinguish **verified working examples** from **conceptual or untested** ones, in the file itself.
+6. No paid dependencies/services without owner approval. Prefer free and open-source.
+7. Ask for owner approval before: renaming the repo, publishing a release, merging to `main`, enabling GitHub Pages/Discussions, pushing major changes. Describe the exact action first.
+8. Never describe incomplete or untested work as production-ready.
+
+## Architecture decisions
+
+| Decision | Choice | Why |
+|---|---|---|
+| Single source of truth | `data/resources.json` validated by `data/resources.schema.json` | README tables, directory pages and the future website must never disagree |
+| Generated pages | `tools/README.md`, `resources/README.md` via `npm run build` | CI fails if they are stale (`npm run check:built`) |
+| Tooling | Node ≥ 20, ESM, dev-dependencies `ajv` + `ajv-formats` only | Minimal, free, no build step |
+| Hand-written content | Markdown in `prompts/`, `workflows/`, `templates/` | Easy to review and contribute |
+| Website (Phase 3) | Static, framework-free HTML/CSS/JS reading the JSON | Simple, no hosting cost, no tracking |
+| Licence | **Undecided** (see STATUS). Proposal: MIT for code, CC BY 4.0 for written content | Owner decision |
+
+## Quality requirements
+
+- `npm run check` must pass (schema, duplicates, quality rules, generated-docs freshness, tests).
+- `npm run links` before claiming links are verified. 401/403/429/5xx/timeouts are *unverified*, never a reason to delete a resource; only repeated 404/410/DNS failures count as broken.
+- Cross-host redirects (`OFFSITE` in link-check output) must be reviewed by a human. Example: on 2026-12-09 `cursor.com/docs` redirected to another vendor's docs, so no Cursor docs link is listed.
+- Each prompt has the 7 required sections; each workflow has the 9 required sections (tests enforce this).
+- Accessible by default: meaningful alt/`<title>` on graphics, sufficient contrast, no information conveyed by colour alone.
+
+## Content conventions
+
+- Resource entries carry `lastVerified` (ISO date). Update it only when re-checked.
+- Prompts use `{{PLACEHOLDER}}` syntax. Config templates use obvious fake values (`YOUR_API_KEY_HERE`), never real credentials.
+- Write plainly. No hype, no "10x", no promises of expertise in N days.
+- Banglish/Bangla is fine in chat with the owner; repository content is English unless a page is explicitly localized.
+
+## Privacy rules
+
+- Do not put the owner's email, private projects or infrastructure details into the repo or into external requests.
+- Examples must not need real API keys to browse; runnable examples read keys from env vars documented in `.env.example`.
+
+## Maintenance expectations
+
+- Weekly: run the maintenance review (links, tools' status changes, issues/PRs, security advisories, docs accuracy), on a `maintenance/YYYY-MM-DD` branch, then present changes for approval.
+- Update CHANGELOG, `lastVerified` dates and STATUS with every meaningful change.
+- Tool landscape moves fast: Gemini CLI, Roo Code, Cursor and OpenCode all changed status or location during 2026. Re-verify before repeating any claim.
+
+## Commands
+
+```bash
+npm install          # once
+npm run validate     # schema + duplicates + quality rules
+npm run build        # regenerate tools/ and resources/ pages
+npm run check        # validate + generated-docs freshness + tests (run before every commit)
+npm run links        # network: check every URL in data/*.json
+npm run links:md     # network: check external links in all Markdown files
+```
