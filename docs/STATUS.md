@@ -1,13 +1,13 @@
 # Project status
 
-Last updated: 2026-12-09 · Default branch `main` is the only branch. Foundation merged via PR #6 (CI green on GitHub). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` (stars/forks/history preserved; old URL redirects). Auto-delete of merged branches is enabled.
+Last updated: 2026-12-10 · Default branch `main` is the only branch. Foundation merged via PR #6 (CI green on GitHub). Repository renamed to `rajucs/shiporix-ai-engineering-toolkit` (stars/forks/history preserved; old URL redirects). Auto-delete of merged branches is enabled.
 
 ## Completed
-- Website generator (Phase 3): 36 pages from the same data/Markdown; tested (metadata, links, privacy, contrast, axe-core, JS behaviour). **Deployed to GitHub Pages** (live URL checked: all key pages, assets, sitemap return 200; 404 page works).
+- Website generator (Phase 3): 42 pages from the same data/Markdown; light theme by default; Ctrl/Cmd+K search palette; contents sidebar and pager on guides; tested (metadata, links, privacy, contrast, axe-core, JS behaviour). **Deployed to GitHub Pages** (live URL checked: all key pages, assets, sitemap return 200; 404 page works).
 - Phase 2 started: 3 learning paths, `examples/structured-output-guard`, social preview PNG (not yet uploaded to GitHub settings).
 - Licensing (LICENSE, LICENSE-CONTENT, LICENSING.md).
 - Phase 0 audit ([AUDIT.md](AUDIT.md)).
-- Data layer: `data/resources.json` (45 entries: 28 tools, 2 specs, 15 learning) + JSON Schema + validators + generator + tests.
+- Data layer: `data/resources.json` (52 entries: 28 tools, 2 specs, 22 learning) + JSON Schema + validators + generator + tests.
 - Pages: `tools/`, `resources/` (generated), `prompts/` (10), `workflows/` (5), `templates/` (9).
 - Governance: AGENTS.md, ROADMAP, CHANGELOG, CONTRIBUTING, CODE_OF_CONDUCT, SECURITY, issue forms, PR template, CI and weekly link-health workflows (**not yet run on GitHub**).
 - README and accessible SVG banner (rendered and checked in Chrome).
@@ -21,7 +21,7 @@ Last updated: 2026-12-09 · Default branch `main` is the only branch. Foundation
 | `npm run links` (data URLs) | 76 checked: 76 ok, 0 broken, 0 unverified; 2 off-site redirects reviewed (Codex docs, Gemini API docs), both noted in entries |
 | `npm run links:md` (prose links) | 88 checked, 85 ok; the only 404s are the 2 CI-badge URLs, which cannot resolve until `ci.yml` exists on GitHub. (An unauthenticated `/stargazers` URL also returned 404, so the badge now links to the repo root.) |
 | CI workflow on GitHub (PR #6) | pass (first run). Link-health workflow has not run yet (scheduled weekly, or run manually) |
-| `npm run check` (root, incl. website) | 36 of 36 pass. Site tests: metadata, links/anchors, privacy, contrast light+dark, axe-core on all pages, JS behaviour with real `site.js` in jsdom |
+| `npm run check` (root, incl. website) | 38 of 38 pass. Site tests: metadata, links/anchors, privacy, contrast light+dark, axe-core on all pages, JS behaviour with real `site.js` in jsdom |
 | Real-browser visual check | Screenshots reviewed in Chrome headless (desktop dark/light, 500 px mobile). **Not** a Lighthouse audit, **no** screen-reader or physical-device testing |
 
 ## Current priorities
