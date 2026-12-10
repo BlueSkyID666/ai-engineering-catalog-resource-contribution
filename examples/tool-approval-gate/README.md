@@ -22,9 +22,9 @@ None. See [`.env.example`](.env.example).
 
 ## Usage
 ```bash
-npm run demo        # interactive: you answer y/N when the agent wants to write a file
-npm run demo:yes    # auto-approve (for scripting)
-npm run demo:no     # auto-deny
+npm run demo        # non-interactive, safe default: the write is denied
+npm run demo:ask    # interactive: you answer y/N when the agent wants to write a file
+npm run demo:yes    # auto-approve (demonstration only)
 npm test
 ```
 In your own code:
