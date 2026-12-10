@@ -241,7 +241,7 @@ ${fill(body, depth)}
     ['workflows/', 'workflows', 'Agentic workflows', `${counts.workflows} step-by-step processes with approval checkpoints and rollback.`],
     ['templates/', 'templates', 'Templates', `${counts.templates} copy-ready files: AGENTS.md, CLAUDE.md, MCP config, checklists.`],
     ['learning-paths/', 'paths', 'Learning paths', `${counts.paths} honestly paced paths with exercises and completion criteria.`],
-    ['examples/', 'examples', 'Runnable examples', `${counts.examples} small example with tests and a status line saying what was verified.`],
+    ['examples/', 'examples', 'Runnable examples', `${counts.examples} small examples with tests and a status line saying what was verified.`],
     ['resources/', 'resources', 'Learning resources', `${counts.learning} official docs and free, reputable references.`],
   ].map(([p, ic, t, d]) => `<a class="tile" href="__ROOT__${p}">${icon(ic)}<h3>${t}</h3><p>${d}</p><span class="more">Open <span aria-hidden="true">→</span></span></a>`).join('');
   const start = [
