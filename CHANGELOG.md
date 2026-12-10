@@ -7,6 +7,8 @@ All notable changes. Format based on [Keep a Changelog](https://keepachangelog.c
 Foundation merged to `main` via PR #6. No release published yet.
 
 ### Added
+- `ai-applications/` guides (5), seven new learning resources, "AI apps" site section.
+- Site: command-palette search (Ctrl/Cmd+K), redesigned landing, on-page contents and pager, category chips, favorites export/import; light theme is now the default.
 - Project memory: `AGENTS.md`, `ROADMAP.md`, `docs/STATUS.md`, `docs/AUDIT.md`.
 - Structured data layer: `data/resources.json` (45 entries verified 2026-12-09) with JSON Schema.
 - Validation tooling: schema, duplicate and quality checks; link checker with retries and off-site-redirect warnings; generated directory pages; unit tests.
