@@ -1,0 +1,15 @@
+{
+  "name": "tool-approval-gate",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "A minimal agent loop where read-only tools run automatically and side-effecting tools need explicit human approval.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "demo": "node src/cli.mjs --approve ask",
+    "demo:yes": "node src/cli.mjs --approve yes",
+    "demo:no": "node src/cli.mjs --approve no"
+  }
+}
